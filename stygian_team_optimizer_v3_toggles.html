@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stygian Team Optimizer — Recommandation de Teams</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            abyss: {
+              950: '#0b0814',
+              900: '#120d21',
+              850: '#18112b',
+              800: '#21183b',
+              700: '#2e2252',
+              600: '#413073',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0814;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.10), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.08), transparent 45%);
+      color: #f3f0ff;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(24, 17, 43, 0.92), rgba(18, 13, 33, 0.96));
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+    }
+    .dropzone-active {
+      border-color: #a78bfa !important;
+      background-color: rgba(139, 92, 246, 0.14) !important;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0814;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e2252;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4c3887;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-violet-500/30 selection:text-violet-200">
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-violet-500/20 bg-abyss-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/30 border border-violet-400/30">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
+            Stygian Team Optimizer
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
+              v3 • Cost Limité
+            </span>
+          </h1>
+          <p class="text-xs text-slate-400 hidden sm:block">Meilleur triplet sans doublon • Alternatives les plus proches en cost (4★ &amp; 5★ permanents ignorés)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="headerBoxBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-abyss-850 border border-violet-500/25 text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-slate-500" id="headerBoxDot"></span>
+          <span id="headerBoxText">Aucune box chargée</span>
+        </div>
+        <button id="btnLoadDemo" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-600/20 hover:bg-violet-600/35 text-violet-200 border border-violet-500/40 transition cursor-pointer">
+          Charger une démo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Step 1: File Upload Dropzones -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+      <!-- GOOD Box Upload -->
+      <div id="dropzoneGood" class="glass-card rounded-2xl p-5 transition-all relative group">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-violet-500/20 border border-violet-400/30 text-violet-300 font-bold text-xs flex items-center justify-center">1</span>
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-white">Box Joueur (Format GOOD)</h2>
+              <p class="text-xs text-slate-400">Ex: <code class="text-violet-300">genshin_export.json</code> • Sauvegardé en local</p>
+            </div>
+          </div>
+          <button id="btnClearGood" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition cursor-pointer">
+            Effacer
+          </button>
+        </div>
+
+        <label for="inputGoodFile" class="mt-2 flex flex-col items-center justify-center border-2 border-dashed border-violet-500/30 hover:border-violet-400/60 rounded-xl p-5 text-center cursor-pointer transition bg-abyss-900/50">
+          <svg class="w-8 h-8 text-violet-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+          <span class="text-sm font-medium text-slate-200">Glissez votre fichier GOOD JSON ici ou <span class="text-violet-400 underline">parcourir</span></span>
+          <span class="text-xs text-slate-500 mt-1">Réparation auto des fichiers tronqués en fin de liste</span>
+          <input id="inputGoodFile" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+
+        <!-- GOOD Box Summary -->
+        <div id="goodSummary" class="hidden mt-4 pt-3 border-t border-violet-500/15 grid grid-cols-3 gap-2 text-center">
+          <div class="bg-abyss-900/80 rounded-xl p-2 border border-violet-500/15">
+            <div id="statCharsCount" class="text-base font-bold text-white">0</div>
+            <div class="text-[11px] text-slate-400">Personnages</div>
+          </div>
+          <div class="bg-abyss-900/80 rounded-xl p-2 border border-violet-500/15">
+            <div id="statWeaponsCount" class="text-base font-bold text-white">0</div>
+            <div class="text-[11px] text-slate-400">Armes uniques</div>
+          </div>
+          <div class="bg-abyss-900/80 rounded-xl p-2 border border-violet-500/15">
+            <div id="statIgnoredCount" class="text-base font-bold text-emerald-300">0</div>
+            <div class="text-[11px] text-slate-400">5★ Perm. possédés</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boss Clears Upload -->
+      <div id="dropzoneClears" class="glass-card rounded-2xl p-5 transition-all relative group">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 font-bold text-xs flex items-center justify-center">2</span>
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-white">Base de Clears Boss (stygian.moe)</h2>
+              <p class="text-xs text-slate-400">Ex: <code class="text-indigo-300">stygian_all_bosses_Dire_clean.json</code></p>
+            </div>
+          </div>
+          <span id="clearsFileName" class="hidden text-xs px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-200 border border-indigo-500/30 truncate max-w-[180px]"></span>
+        </div>
+
+        <label for="inputClearsFile" class="mt-2 flex flex-col items-center justify-center border-2 border-dashed border-indigo-500/30 hover:border-indigo-400/60 rounded-xl p-5 text-center cursor-pointer transition bg-abyss-900/50">
+          <svg class="w-8 h-8 text-indigo-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="text-sm font-medium text-slate-200">Glissez votre JSON de clears ici ou <span class="text-indigo-400 underline">parcourir</span></span>
+          <span class="text-xs text-slate-500 mt-1">Détecte automatiquement tous les identifiants de boss</span>
+          <input id="inputClearsFile" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+
+        <!-- Clears Summary -->
+        <div id="clearsSummary" class="hidden mt-4 pt-3 border-t border-indigo-500/15 grid grid-cols-2 gap-2 text-center">
+          <div class="bg-abyss-900/80 rounded-xl p-2 border border-indigo-500/15">
+            <div id="statBossCount" class="text-base font-bold text-white">0</div>
+            <div class="text-[11px] text-slate-400">Boss détectés</div>
+          </div>
+          <div class="bg-abyss-900/80 rounded-xl p-2 border border-indigo-500/15">
+            <div id="statTotalClears" class="text-base font-bold text-indigo-300">0</div>
+            <div class="text-[11px] text-slate-400">Clears analysables</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Configuration & Boss Selectors -->
+    <section class="glass-card rounded-2xl p-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+          <div>
+            <label for="selectBoss1" class="block text-xs font-semibold text-slate-300 mb-1.5">Boss 1 (Salle 1)</label>
+            <select id="selectBoss1" class="w-full rounded-xl bg-abyss-900 border border-violet-500/30 text-sm text-white px-3 py-2.5 focus:outline-none focus:border-violet-400">
+              <option value="">— Charger les clears —</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectBoss2" class="block text-xs font-semibold text-slate-300 mb-1.5">Boss 2 (Salle 2)</label>
+            <select id="selectBoss2" class="w-full rounded-xl bg-abyss-900 border border-violet-500/30 text-sm text-white px-3 py-2.5 focus:outline-none focus:border-violet-400">
+              <option value="">— Charger les clears —</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectBoss3" class="block text-xs font-semibold text-slate-300 mb-1.5">Boss 3 (Salle 3)</label>
+            <select id="selectBoss3" class="w-full rounded-xl bg-abyss-900 border border-violet-500/30 text-sm text-white px-3 py-2.5 focus:outline-none focus:border-violet-400">
+              <option value="">— Charger les clears —</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-nowrap items-end gap-3">
+          <div class="w-28">
+            <label for="inputMaxGap" class="block text-xs font-semibold text-slate-300 mb-1.5">Écart max (C/R)</label>
+            <input id="inputMaxGap" type="number" min="0" max="12" value="2" class="w-full rounded-xl bg-abyss-900 border border-violet-500/30 text-sm text-white px-3 py-2.5 focus:outline-none focus:border-violet-400" />
+          </div>
+
+          <div class="w-28">
+            <label for="inputNumAlt" class="block text-xs font-semibold text-slate-300 mb-1.5">Alternatives</label>
+            <input id="inputNumAlt" type="number" min="1" max="10" value="4" class="w-full rounded-xl bg-abyss-900 border border-violet-500/30 text-sm text-white px-3 py-2.5 focus:outline-none focus:border-violet-400" />
+          </div>
+
+          <button id="btnCompute" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-lg shadow-violet-600/30 border border-violet-400/30 transition cursor-pointer flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Calculer
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Algorithm Rules Toggle Bar -->
+      <div id="rulesToggleBar" class="mt-4 pt-3 border-t border-violet-500/15 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+        <span class="font-semibold text-slate-300">Règles de cost :</span>
+        <button type="button" data-rule="ignore4Star" aria-pressed="true" class="rule-toggle px-2.5 py-1 rounded-full border transition cursor-pointer inline-flex items-center gap-1.5">
+          <span class="rule-dot w-1.5 h-1.5 rounded-full"></span>
+          4★ (persos &amp; armes) ignorés
+        </button>
+        <button type="button" data-rule="ignoreStandard5Star" aria-pressed="true" class="rule-toggle px-2.5 py-1 rounded-full border transition cursor-pointer inline-flex items-center gap-1.5">
+          <span class="rule-dot w-1.5 h-1.5 rounded-full"></span>
+          5★ permanents (persos &amp; armes) ignorés
+        </button>
+        <button type="button" data-rule="prioritizeExactBox" aria-pressed="true" class="rule-toggle px-2.5 py-1 rounded-full border transition cursor-pointer inline-flex items-center gap-1.5">
+          <span class="rule-dot w-1.5 h-1.5 rounded-full"></span>
+          Meilleur triplet : 100% box &rarr; temps min
+        </button>
+        <button type="button" data-rule="closestCostAlternatives" aria-pressed="true" class="rule-toggle px-2.5 py-1 rounded-full border transition cursor-pointer inline-flex items-center gap-1.5">
+          <span class="rule-dot w-1.5 h-1.5 rounded-full"></span>
+          Alternatives : cost limité le plus proche &rarr; temps min
+        </button>
+        <button type="button" data-rule="uniqueChars12" aria-pressed="true" class="rule-toggle px-2.5 py-1 rounded-full border transition cursor-pointer inline-flex items-center gap-1.5">
+          <span class="rule-dot w-1.5 h-1.5 rounded-full"></span>
+          12 persos distincts
+        </button>
+      </div>
+    </section>
+
+    <!-- Diagnostic Bar -->
+    <section id="diagnosticsSection" class="hidden glass-card rounded-2xl p-4 border border-violet-500/20">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Diagnostic de filtrage par boss</h3>
+        <span id="diagSummary" class="text-xs text-slate-400"></span>
+      </div>
+      <div id="diagGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="hidden space-y-6">
+      <!-- Best Triplet Container -->
+      <div id="bestTripletContainer"></div>
+
+      <!-- Alternatives Container -->
+      <div id="alternativesSection" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              Meilleures alternatives les plus proches en cost
+              <span id="altCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30">0</span>
+            </h2>
+            <p class="text-xs text-slate-400">Triées par écart de cost limité minimal (en excluant persos/armes 4★ et 5★ permanents) puis par temps total croissant.</p>
+          </div>
+        </div>
+        <div id="alternativesContainer" class="grid grid-cols-1 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Empty / Placeholder State -->
+    <section id="emptyState" class="glass-card rounded-2xl p-10 text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-300 mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+      </div>
+      <h3 class="text-base font-semibold text-white">Prêt à analyser vos compositions</h3>
+      <p class="text-sm text-slate-400 max-w-md mx-auto mt-1.5">
+        Importez votre fichier <span class="text-violet-300 font-medium">GOOD JSON</span> et votre base de <span class="text-indigo-300 font-medium">Clears Boss</span>, ou cliquez sur <span class="text-violet-300 font-medium">Charger une démo</span> pour tester immédiatement.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & REFERENCE LISTS (4★ & 5★ PERMANENTS IGNORED IN COST)
+    // =========================================================================
+    const STORAGE_KEY_GOOD = 'stygian_optimizer_good_box_v2';
+
+    const DEFAULT_BOSS_IDS = [
+      '78a5bbe1-4fae-4512-b77d-af639d9aae95',
+      '9565a2b2-c768-4308-8460-1f7d6ff65877',
+      'cc726585-3246-4730-8003-611e07669d99',
+    ];
+
+    // Personnages 5★ permanents + Voyageur (normalisés)
+    const STANDARD_5STAR_CHARS = new Set([
+      'diluc', 'jean', 'mona', 'qiqi', 'keqing', 'tighnari', 'dehya', 'yumemizukimizuki',
+      'traveler', 'traveleranemo', 'travelergeo', 'travelerelectro',
+      'travelerdendro', 'travelerhydro', 'travelerpyro', 'travelercryo',
+      'aether', 'lumine', 'aloy', 'manekin', 'manekina',
+    ]);
+
+    // Personnages 4★ connus (normalisés)
+    const KNOWN_4STAR_CHARS = new Set([
+      'amber', 'kaeya', 'lisa', 'barbara', 'razor', 'xiangling', 'beidou', 'xingqiu',
+      'ningguang', 'fischl', 'bennett', 'noelle', 'chongyun', 'sucrose', 'diona',
+      'xinyan', 'rosaria', 'yanfei', 'sayu', 'kujousara', 'thoma', 'gorou', 'yunjin',
+      'kukishinobu', 'shikanoinheizou', 'collei', 'dori', 'candace', 'layla', 'faruzan',
+      'yaoyao', 'mika', 'kaveh', 'kirara', 'lynette', 'freminet', 'charlotte', 'chevreuse',
+      'gaming', 'sethos', 'kachina', 'ororon', 'lanyan', 'ifa', 'iansan', 'dahlia',
+      'aino', 'illuga', 'jahoda', 'alyosha',
+    ]);
+
+    // Armes 5★ de la bannière permanente (normalisées)
+    const STANDARD_5STAR_WEAPONS = new Set([
+      'aquilafavonia', 'skywardblade', 'wolfsgravestone', 'skywardpride',
+      'primordialjadewingedspear', 'skywardspine', 'lostprayertothesacredwinds',
+      'skywardatlas', 'amosbow', 'skywardharp',
+    ]);
+
+    // Tokens d'armes 4★ / 3★ F2P (fallback si weapon_rarity n'est pas fourni)
+    const FALLBACK_NON_LIMITED_WEAPON_TOKENS = [
+      'favonius', 'sacrificial', 'widsith', 'thecatch', 'festeringdesire',
+      'cinnabarspindle', 'ironsting', 'amenomakageuchi', 'mouunsmoon',
+      'wavebreakersfin', 'kitaincrossspear', 'hakuenring', 'prototype',
+      'blackcliff', 'royal', 'serpentspine', 'deathmatch', 'viridescenthunt',
+      'alleyhunter', 'stringless', 'rust', 'sacrificer', 'wanderingevenstar',
+      'xiphosmoonlight', 'dockhandsassistant', 'portablepowersaw', 'fleuve',
+      'songofstillness', 'finaleofthedeep', 'flowingpurity', 'balladoftheboundless',
+      'fruitoffulfillment', 'mappa', 'dawning', 'etherlight',
+      'thrillingtales', 'harbingerofdawn', 'whitetassel', 'blacktassel',
+      'magicguide', 'slingshot', 'recurvebow', 'messenger', 'darkironsword',
+      'favcodex', 'favbow', 'favlance', 'favsword', 'favgreatsword',
+      'sacbow', 'sacsword', 'sacfragments', 'sacgreatsword',
+      'rainslasher', 'lionsroar', 'flute', 'dragonsbane', 'eyeofperception',
+      'bell', 'rust', 'stringless',
+    ];
+
+    let state = {
+      goodData: null,
+      parsedBox: null, // { charCons, weaponRef, fourStarWeapons, std5StarWeaponsCount }
+      clearsByBoss: null,
+      costRules: {
+        ignore4Star: true,
+        ignoreStandard5Star: true,
+        prioritizeExactBox: true,
+        closestCostAlternatives: true,
+        uniqueChars12: true,
+      },
+    };
+
+    // =========================================================================
+    // 2. UTILITIES & TRUNCATED JSON RECOVERY
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-abyss-850/95 border-violet-500/50 text-violet-200',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 300);
+      }, 4500);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeParseJson(rawText) {
+      try {
+        return { data: JSON.parse(rawText), repaired: false };
+      } catch (initialErr) {
+        const trimmed = rawText.trim();
+        for (let i = trimmed.length - 1; i > 0; i--) {
+          if (trimmed[i] === '}') {
+            const candidate = trimmed.slice(0, i + 1);
+            const stack = [];
+            let inString = false;
+            let escape = false;
+            for (let j = 0; j < candidate.length; j++) {
+              const ch = candidate[j];
+              if (escape) { escape = false; continue; }
+              if (ch === '\\') { escape = true; continue; }
+              if (ch === '"') { inString = !inString; continue; }
+              if (!inString) {
+                if (ch === '{') stack.push('}');
+                else if (ch === '[') stack.push(']');
+                else if (ch === '}' || ch === ']') {
+                  if (stack.length && stack[stack.length - 1] === ch) stack.pop();
+                }
+              }
+            }
+            try {
+              const parsed = JSON.parse(candidate + stack.reverse().join(''));
+              return { data: parsed, repaired: true };
+            } catch (_) {}
+          }
+        }
+        throw initialErr;
+      }
+    }
+
+    // =========================================================================
+    // 3. NORMALIZATION & LIMITED-COST CLASSIFICATION
+    // =========================================================================
+    function normalizeKey(name) {
+      if (!name) return '';
+      return String(name)
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '');
+    }
+
+    function isTravelerKey(k) {
+      return k.startsWith('traveler') || k === 'aether' || k === 'lumine';
+    }
+
+    function getCharCostCategory(cKey, member, rules = state.costRules) {
+      const is4Star =
+        (member?.character_rarity !== undefined && member?.character_rarity !== null && Number(member.character_rarity) <= 4) ||
+        KNOWN_4STAR_CHARS.has(cKey);
+      const isPerm5Star =
+        member?.character_limited === false ||
+        STANDARD_5STAR_CHARS.has(cKey) ||
+        isTravelerKey(cKey);
+
+      if (is4Star) {
+        return rules.ignore4Star ? { ignored: true, tag: '4★' } : { ignored: false, tag: '4★' };
+      }
+      if (isPerm5Star) {
+        return rules.ignoreStandard5Star ? { ignored: true, tag: '5★P' } : { ignored: false, tag: '5★P' };
+      }
+      return { ignored: false, tag: 'LIM' };
+    }
+
+    function getWeaponCostCategory(wKey, member, fourStarWeapons, rules = state.costRules) {
+      const is4Star =
+        (member?.weapon_rarity !== undefined && member?.weapon_rarity !== null && Number(member.weapon_rarity) <= 4) ||
+        fourStarWeapons.has(wKey) ||
+        FALLBACK_NON_LIMITED_WEAPON_TOKENS.some((tok) => wKey.includes(tok));
+      const isPerm5Star =
+        member?.weapon_limited === false ||
+        STANDARD_5STAR_WEAPONS.has(wKey);
+
+      if (is4Star) {
+        return rules.ignore4Star ? { ignored: true, tag: '4★' } : { ignored: false, tag: '4★' };
+      }
+      if (isPerm5Star) {
+        return rules.ignoreStandard5Star ? { ignored: true, tag: '5★P' } : { ignored: false, tag: '5★P' };
+      }
+      return { ignored: false, tag: 'LIM' };
+    }
+
+    function parseGoodBox(goodData) {
+      const charCons = {};
+      const weaponRef = {};
+      const fourStarWeapons = new Set();
+      let std5StarWeaponsCount = 0;
+
+      const characters = Array.isArray(goodData?.characters) ? goodData.characters : [];
+      for (const ch of characters) {
+        const rawKey = ch?.key || ch?.name || '';
+        const k = normalizeKey(rawKey);
+        if (!k) continue;
+        const cons = parseInt(ch?.constellation ?? 0, 10) || 0;
+        charCons[k] = Math.max(charCons[k] ?? -1, cons);
+        if (isTravelerKey(k)) {
+          charCons['traveler'] = Math.max(charCons['traveler'] ?? -1, cons);
+        }
+      }
+
+      const weapons = Array.isArray(goodData?.weapons) ? goodData.weapons : [];
+      for (const wp of weapons) {
+        const rawKey = wp?.key || wp?.name || '';
+        const k = normalizeKey(rawKey);
+        if (!k) continue;
+        const ref = parseInt(wp?.refinement ?? 1, 10) || 1;
+        weaponRef[k] = Math.max(weaponRef[k] ?? 0, ref);
+
+        if (Number(wp?.rarity) <= 4) {
+          fourStarWeapons.add(k);
+        }
+        if (STANDARD_5STAR_WEAPONS.has(k)) {
+          std5StarWeaponsCount += 1;
+        }
+      }
+
+      return { charCons, weaponRef, fourStarWeapons, std5StarWeaponsCount };
+    }
+
+    // =========================================================================
+    // 4. CLEAR EVALUATION & TRIPLET OPTIMIZATION
+    // =========================================================================
+    function evaluateClear(clear, box, maxTotalGap = 2, diag = null) {
+      const { charCons, weaponRef, fourStarWeapons } = box;
+      const team = Array.isArray(clear?.team) ? clear.team : [];
+      if (team.length !== 4) {
+        if (diag) diag.invalidTeam++;
+        return null;
+      }
+
+      const teamChars = new Set();
+      let deltaCTotal = 0;
+      let deltaRTotal = 0;
+      let missingWeapons = 0;
+      let limitedCost = 0;
+      const gaps = [];
+      const memberDetails = [];
+
+      for (const member of team) {
+        const charName = member?.character || '';
+        let cKey = normalizeKey(charName);
+        if (!cKey) {
+          if (diag) diag.invalidTeam++;
+          return null;
+        }
+        // Gestion générique du Voyageur (Traveler vs TravelerCryo/Pyro/etc.)
+        if (!(cKey in charCons) && isTravelerKey(cKey) && ('traveler' in charCons)) {
+          cKey = 'traveler';
+        }
+        if (!(cKey in charCons)) {
+          if (diag) diag.missingChar++;
+          return null; // Personnage non possédé = éliminatoire
+        }
+        if (teamChars.has(cKey)) {
+          if (diag) diag.invalidTeam++;
+          return null;
+        }
+        teamChars.add(cKey);
+
+        const reqC = parseInt(member?.constellation ?? 0, 10) || 0;
+        const ownC = charCons[cKey];
+        const charCat = getCharCostCategory(cKey, member);
+
+        let charGap = false;
+        if (!charCat.ignored) {
+          // Cost limité : 1 (perso) + constellation requise
+          limitedCost += 1 + reqC;
+          if (ownC < reqC) {
+            deltaCTotal += reqC - ownC;
+            charGap = true;
+            gaps.push(`${charName}: C${ownC} (requis C${reqC})`);
+          }
+        }
+
+        const weapName = member?.weapon || '';
+        const wKey = normalizeKey(weapName);
+        const reqR = parseInt(member?.refinement ?? 1, 10) || 1;
+        const weapCat = getWeaponCostCategory(wKey, member, fourStarWeapons);
+
+        let weapGap = false;
+        let ownR = wKey in weaponRef ? weaponRef[wKey] : null;
+
+        if (!weapCat.ignored) {
+          // Cost limité : raffinement requis de l'arme 5★ limitée
+          limitedCost += reqR;
+          if (!wKey || !(wKey in weaponRef)) {
+            missingWeapons += 1;
+            deltaRTotal += reqR;
+            weapGap = true;
+            gaps.push(`${charName}: arme '${weapName}' absente (R${reqR})`);
+          } else if (ownR < reqR) {
+            deltaRTotal += reqR - ownR;
+            weapGap = true;
+            gaps.push(`${charName}: ${weapName} R${ownR} (requis R${reqR})`);
+          }
+        }
+
+        memberDetails.push({
+          character: charName,
+          cKey,
+          reqC,
+          ownC,
+          charGap,
+          charIgnored: charCat.ignored,
+          charTag: charCat.tag,
+          weapon: weapName,
+          wKey,
+          reqR,
+          ownR,
+          weapGap,
+          weapIgnored: weapCat.ignored,
+          weapTag: weapCat.tag,
+        });
+      }
+
+      const totalGap = deltaCTotal + deltaRTotal + missingWeapons;
+      if (totalGap > maxTotalGap) {
+        if (diag) diag.overMaxGap++;
+        return null;
+      }
+
+      const timeSec = Number(clear?.time_seconds ?? 120.0);
+      const rawCost = clear?.cost !== undefined && clear?.cost !== null ? Number(clear.cost) : limitedCost;
+      const isExactMatch = totalGap === 0;
+
+      const score =
+        (isExactMatch ? 100000.0 : 0.0) -
+        10.0 * timeSec -
+        250.0 * deltaRTotal -
+        120.0 * deltaCTotal -
+        300.0 * missingWeapons;
+
+      if (diag) {
+        diag.valid++;
+        if (isExactMatch) diag.exact++;
+      }
+
+      return {
+        clear,
+        chars: teamChars,
+        memberDetails,
+        score,
+        exact_match: isExactMatch,
+        delta_c: deltaCTotal,
+        delta_r: deltaRTotal,
+        missing_weapons: missingWeapons,
+        total_gap: totalGap,
+        time_seconds: timeSec,
+        cost: limitedCost,      // Cost recalculé sans 4★ ni 5★ permanents
+        raw_cost: rawCost,      // Cost brut d'origine (affiché en info)
+        gaps,
+      };
+    }
+
+    function tripletCompare(a, b, rules = state.costRules) {
+      if (rules.prioritizeExactBox && a.all_exact !== b.all_exact) return a.all_exact ? -1 : 1;
+      if (a.total_time !== b.total_time) return a.total_time - b.total_time;
+      if (a.total_cost !== b.total_cost) return a.total_cost - b.total_cost;
+      return b.total_score - a.total_score;
+    }
+
+    function solveTriplets(candidatesByBoss, maxResults = 2500) {
+      if (candidatesByBoss.length !== 3 || candidatesByBoss.some((c) => c.length === 0)) {
+        return [];
+      }
+
+      const sortedLists = candidatesByBoss.map((lst) =>
+        [...lst].sort((a, b) => {
+          if (a.exact_match !== b.exact_match) return a.exact_match ? -1 : 1;
+          if (a.time_seconds !== b.time_seconds) return a.time_seconds - b.time_seconds;
+          return a.cost - b.cost;
+        })
+      );
+
+      // Limiter le nombre de candidats par boss si énorme pour garder la réactivité navigateur
+      const cappedLists = sortedLists.map((lst) => (lst.length > 220 ? lst.slice(0, 220) : lst));
+
+      const minTimeFrom = [0, 0, 0];
+      minTimeFrom[2] = Math.min(...cappedLists[2].map((c) => c.time_seconds));
+      minTimeFrom[1] = Math.min(...cappedLists[1].map((c) => c.time_seconds)) + minTimeFrom[2];
+      minTimeFrom[0] = Math.min(...cappedLists[0].map((c) => c.time_seconds)) + minTimeFrom[1];
+
+      const hasExact = cappedLists.map((lst) => lst.some((c) => c.exact_match));
+
+      const bestTriplets = [];
+      const usedChars = new Set();
+      const chosen = [];
+
+      function canEnterTop(currentAllExact, currentTime, bossIdx) {
+        if (bestTriplets.length < maxResults) return true;
+        const worst = bestTriplets[bestTriplets.length - 1];
+        let possibleExact = currentAllExact;
+        for (let i = bossIdx; i < 3; i++) {
+          if (!hasExact[i]) { possibleExact = false; break; }
+        }
+        if (worst.all_exact && !possibleExact) return false;
+        if (worst.all_exact === possibleExact) {
+          const minPossibleTime = currentTime + (bossIdx < 3 ? minTimeFrom[bossIdx] : 0);
+          if (minPossibleTime > worst.total_time) return false;
+        }
+        return true;
+      }
+
+      function backtrack(bossIdx, currentScore, currentTime, currentAllExact) {
+        if (bossIdx === 3) {
+          const triplet = {
+            teams: [...chosen],
+            total_score: currentScore,
+            total_time: currentTime,
+            total_cost: chosen.reduce((acc, item) => acc + item.cost, 0),
+            total_raw_cost: chosen.reduce((acc, item) => acc + item.raw_cost, 0),
+            total_gap: chosen.reduce((acc, item) => acc + item.total_gap, 0),
+            all_exact: currentAllExact,
+          };
+          bestTriplets.push(triplet);
+          if (bestTriplets.length > maxResults * 1.2) {
+            bestTriplets.sort(tripletCompare);
+            bestTriplets.length = maxResults;
+          }
+          return;
+        }
+
+        if (!canEnterTop(currentAllExact, currentTime, bossIdx)) return;
+
+        for (const cand of cappedLists[bossIdx]) {
+          let overlap = false;
+          if (state.costRules.uniqueChars12) {
+            for (const ch of cand.chars) {
+              if (usedChars.has(ch)) { overlap = true; break; }
+            }
+          }
+          if (overlap) continue;
+
+          for (const ch of cand.chars) usedChars.add(ch);
+          chosen.push(cand);
+
+          backtrack(
+            bossIdx + 1,
+            currentScore + cand.score,
+            currentTime + cand.time_seconds,
+            currentAllExact && cand.exact_match
+          );
+
+          chosen.pop();
+          for (const ch of cand.chars) usedChars.delete(ch);
+        }
+      }
+
+      backtrack(0, 0.0, 0.0, true);
+      bestTriplets.sort(tripletCompare);
+      return bestTriplets.slice(0, maxResults);
+    }
+
+    function selectBestAndClosestCostAlternatives(rankedTriplets, numAlternatives = 4) {
+      if (!rankedTriplets || rankedTriplets.length === 0) {
+        return { best: null, alternatives: [] };
+      }
+
+      const best = rankedTriplets[0];
+      const bestCost = best.total_cost;
+
+      // Meilleures alternatives les plus proches en cost (limité),
+      // avec des niveaux de cost distincts en priorité, puis par écart |cost - bestCost| croissant,
+      // puis 100% dans la box, puis temps total croissant.
+      const others = rankedTriplets.slice(1).sort((a, b) => {
+        if (state.costRules.closestCostAlternatives) {
+          const diffA = Math.abs(a.total_cost - bestCost);
+          const diffB = Math.abs(b.total_cost - bestCost);
+          if (diffA !== diffB) return diffA - diffB;
+        }
+        if (state.costRules.prioritizeExactBox && a.all_exact !== b.all_exact) return a.all_exact ? -1 : 1;
+        if (a.total_time !== b.total_time) return a.total_time - b.total_time;
+        return a.total_cost - b.total_cost;
+      });
+
+      const seenCosts = new Set([bestCost]);
+      const alternatives = [];
+      const usedRefs = new Set();
+
+      // 1er passage : un représentant optimal par cost distinct le plus proche
+      for (const trip of others) {
+        if (!seenCosts.has(trip.total_cost)) {
+          alternatives.push(trip);
+          seenCosts.add(trip.total_cost);
+          usedRefs.add(trip);
+          if (alternatives.length === numAlternatives) {
+            return { best, alternatives };
+          }
+        }
+      }
+
+      // 2e passage : compléter avec d'autres compositions proches si moins de N costs distincts
+      for (const trip of others) {
+        if (!usedRefs.has(trip)) {
+          alternatives.push(trip);
+          usedRefs.add(trip);
+          if (alternatives.length === numAlternatives) break;
+        }
+      }
+
+      return { best, alternatives };
+    }
+
+    // =========================================================================
+    // 5. UI RENDERING
+    // =========================================================================
+    function updateGoodUI() {
+      const summary = document.getElementById('goodSummary');
+      const btnClear = document.getElementById('btnClearGood');
+      const headerDot = document.getElementById('headerBoxDot');
+      const headerText = document.getElementById('headerBoxText');
+
+      if (!state.parsedBox) {
+        summary.classList.add('hidden');
+        btnClear.classList.add('hidden');
+        headerDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        headerText.textContent = 'Aucune box chargée';
+        return;
+      }
+
+      const numChars = Object.keys(state.parsedBox.charCons).filter((k) => k !== 'traveler').length;
+      const numWeapons = Object.keys(state.parsedBox.weaponRef).length;
+
+      document.getElementById('statCharsCount').textContent = numChars;
+      document.getElementById('statWeaponsCount').textContent = numWeapons;
+      document.getElementById('statIgnoredCount').textContent = state.parsedBox.std5StarWeaponsCount;
+
+      summary.classList.remove('hidden');
+      btnClear.classList.remove('hidden');
+
+      headerDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+      headerText.textContent = `Box active : ${numChars} persos • ${numWeapons} armes`;
+    }
+
+    function updateClearsUI(fileName = 'Clears chargés') {
+      const summary = document.getElementById('clearsSummary');
+      const badge = document.getElementById('clearsFileName');
+
+      if (!state.clearsByBoss) {
+        summary.classList.add('hidden');
+        badge.classList.add('hidden');
+        return;
+      }
+
+      const bossKeys = Object.keys(state.clearsByBoss);
+      const totalClears = bossKeys.reduce(
+        (acc, k) => acc + (Array.isArray(state.clearsByBoss[k]) ? state.clearsByBoss[k].length : 0),
+        0
+      );
+
+      document.getElementById('statBossCount').textContent = bossKeys.length;
+      document.getElementById('statTotalClears').textContent = totalClears;
+      summary.classList.remove('hidden');
+
+      badge.textContent = fileName;
+      badge.classList.remove('hidden');
+
+      const selectors = [
+        document.getElementById('selectBoss1'),
+        document.getElementById('selectBoss2'),
+        document.getElementById('selectBoss3'),
+      ];
+
+      const hasAllDefaults = DEFAULT_BOSS_IDS.every((id) => bossKeys.includes(id));
+      const chosenDefaults = hasAllDefaults ? DEFAULT_BOSS_IDS : bossKeys.slice(0, 3);
+
+      selectors.forEach((sel, idx) => {
+        sel.innerHTML = '';
+        bossKeys.forEach((bId, bIdx) => {
+          const count = state.clearsByBoss[bId]?.length || 0;
+          const opt = document.createElement('option');
+          opt.value = bId;
+          const shortId = bId.length > 16 ? `${bId.slice(0, 8)}...${bId.slice(-4)}` : bId;
+          opt.textContent = `Boss #${bIdx + 1} (${shortId}) — ${count} clears`;
+          if (chosenDefaults[idx] === bId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    function renderDiagnostics(bossIds, diags) {
+      const sec = document.getElementById('diagnosticsSection');
+      const grid = document.getElementById('diagGrid');
+      const summary = document.getElementById('diagSummary');
+      sec.classList.remove('hidden');
+
+      const totalExact = diags.reduce((a, d) => a + d.exact, 0);
+      summary.textContent = `${totalExact} clears 100% compatibles au total`;
+
+      grid.innerHTML = diags
+        .map((d, i) => {
+          const bId = bossIds[i];
+          const shortId = bId.length > 12 ? `${bId.slice(0, 8)}...` : bId;
+          const okColor = d.valid > 0 ? 'text-emerald-300' : 'text-rose-300';
+          return `
+            <div class="rounded-xl bg-abyss-900/80 border border-violet-500/15 p-3">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-bold text-white">Boss ${i + 1} <span class="font-mono font-normal text-slate-400">(${escapeHtml(shortId)})</span></span>
+                <span class="font-bold ${okColor}">${d.valid} / ${d.total} retenus</span>
+              </div>
+              <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-400">
+                <span>100% box: <strong class="text-emerald-300">${d.exact}</strong></span>
+                <span>Perso manquant: <strong class="text-slate-200">${d.missingChar}</strong></span>
+                <span>Écart &gt; max: <strong class="text-amber-300">${d.overMaxGap}</strong></span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderMemberCard(member) {
+      const cBadgeClass = member.charGap
+        ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+        : member.charIgnored
+        ? 'bg-slate-600/25 text-slate-300 border-slate-500/35'
+        : 'bg-violet-500/20 text-violet-200 border-violet-500/35';
+
+      const wBadgeClass = member.weapGap
+        ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+        : member.weapIgnored
+        ? 'bg-slate-600/20 text-slate-300 border-slate-500/30'
+        : 'bg-sky-500/15 text-sky-200 border-sky-500/30';
+
+      const charTagPill = member.charIgnored
+        ? `<span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-400/10 text-emerald-300 border border-emerald-400/25" title="Ignoré du calcul de cost">${escapeHtml(member.charTag)}</span>`
+        : '';
+
+      const weapTagPill = member.weapIgnored
+        ? `<span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-400/10 text-emerald-300 border border-emerald-400/25" title="Ignoré du calcul de cost">${escapeHtml(member.weapTag)}</span>`
+        : '';
+
+      const ownedInfo = member.charGap
+        ? `<span class="text-[10px] text-amber-300 ml-1">(Box: C${member.ownC})</span>`
+        : '';
+
+      return `
+        <div class="rounded-xl bg-abyss-900/90 border border-violet-500/20 p-2.5 flex flex-col justify-between gap-1.5 hover:border-violet-400/40 transition">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${cBadgeClass}">
+              C${member.reqC}
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-white truncate flex-1" title="${escapeHtml(member.character)}">
+              ${escapeHtml(member.character)}${ownedInfo}
+            </span>
+            ${charTagPill}
+          </div>
+          <div class="flex items-center justify-between gap-1.5 text-xs">
+            <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold border ${wBadgeClass}">
+              R${member.reqR}
+            </span>
+            <span class="text-slate-300 truncate flex-1 text-[11px]" title="${escapeHtml(member.weapon)}">
+              ${escapeHtml(member.weapon)}
+            </span>
+            ${weapTagPill}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTripletCard(triplet, bossIds, title, subtitle, isPrimary = false, referenceTriplet = null) {
+      const statusBadge = triplet.all_exact
+        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+             100% dans la box
+           </span>`
+        : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">
+             <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+             Écart(s) : ${triplet.total_gap}
+           </span>`;
+
+      let deltaBadges = '';
+      if (referenceTriplet) {
+        const diffTime = triplet.total_time - referenceTriplet.total_time;
+        const diffCost = triplet.total_cost - referenceTriplet.total_cost;
+
+        const timeSign = diffTime > 0 ? `+${diffTime.toFixed(0)}s` : `${diffTime.toFixed(0)}s`;
+        const timeColor =
+          diffTime < 0
+            ? 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30'
+            : diffTime > 0
+            ? 'text-amber-300 bg-amber-500/15 border-amber-500/30'
+            : 'text-slate-300 bg-slate-500/15 border-slate-500/30';
+
+        const costSign = diffCost > 0 ? `+${diffCost}` : `${diffCost}`;
+        const costColor =
+          diffCost === 0
+            ? 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30'
+            : diffCost < 0
+            ? 'text-sky-300 bg-sky-500/15 border-sky-500/30'
+            : 'text-purple-300 bg-purple-500/15 border-purple-500/30';
+
+        deltaBadges = `
+          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${costColor}">${costSign} cost</span>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${timeColor}">${timeSign}</span>
+        `;
+      }
+
+      const bossRowsHtml = triplet.teams
+        .map((item, idx) => {
+          const bId = bossIds[idx] || `Boss ${idx + 1}`;
+          const shortBossId = bId.length > 14 ? `${bId.slice(0, 8)}...` : bId;
+          const membersHtml = item.memberDetails.map(renderMemberCard).join('');
+          const gapsHtml =
+            item.gaps.length > 0
+              ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 flex flex-wrap items-center gap-2">
+                   <span class="font-bold uppercase tracking-wider text-[10px] text-amber-400">Écarts box :</span>
+                   <span>${item.gaps.map(escapeHtml).join(' • ')}</span>
+                 </div>`
+              : '';
+
+          return `
+            <div class="rounded-2xl bg-abyss-850/90 border border-violet-500/20 p-3.5 sm:p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600/25 text-violet-200 border border-violet-500/35">
+                    BOSS ${idx + 1}
+                  </span>
+                  <span class="text-xs font-mono text-slate-400" title="${escapeHtml(bId)}">${escapeHtml(shortBossId)}</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs sm:text-sm">
+                  <span class="px-2.5 py-1 rounded-lg bg-abyss-900 border border-violet-500/20 font-semibold text-slate-200" title="Cost brut stygian.moe : ${item.raw_cost}">
+                    COST LIM : <span class="text-violet-300 font-bold">${item.cost}</span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-abyss-900 border border-violet-500/20 font-semibold text-slate-200">
+                    TIME : <span class="text-emerald-300 font-bold">${item.time_seconds}s</span>
+                  </span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                ${membersHtml}
+              </div>
+              ${gapsHtml}
+            </div>
+          `;
+        })
+        .join('');
+
+      const containerBorder = isPrimary
+        ? 'border-violet-400/50 shadow-[0_0_40px_-12px_rgba(139,92,246,0.45)]'
+        : 'border-violet-500/20';
+
+      return `
+        <article class="glass-card rounded-2xl p-5 sm:p-6 border ${containerBorder}">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 mb-4 border-b border-violet-500/20">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="text-lg sm:text-xl font-extrabold text-white">${escapeHtml(title)}</h3>
+                ${statusBadge}
+                ${deltaBadges}
+              </div>
+              <p class="text-xs text-slate-400 mt-1">${escapeHtml(subtitle)}</p>
+            </div>
+
+            <div class="flex items-center gap-3 self-start md:self-auto">
+              <div class="px-3.5 py-2 rounded-xl bg-abyss-900 border border-violet-500/25 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Cost Limité</div>
+                <div class="text-base sm:text-lg font-extrabold text-violet-300">${triplet.total_cost}</div>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl bg-abyss-900 border border-violet-500/25 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Temps Total</div>
+                <div class="text-base sm:text-lg font-extrabold text-emerald-300">${triplet.total_time.toFixed(0)}s</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${bossRowsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function runOptimization() {
+      if (!state.parsedBox) {
+        showToast('Veuillez d’abord charger votre fichier GOOD JSON.', 'warning');
+        return;
+      }
+      if (!state.clearsByBoss) {
+        showToast('Veuillez d’abord charger le fichier JSON des clears de boss.', 'warning');
+        return;
+      }
+
+      const bossIds = [
+        document.getElementById('selectBoss1').value,
+        document.getElementById('selectBoss2').value,
+        document.getElementById('selectBoss3').value,
+      ];
+
+      if (bossIds.some((id) => !id)) {
+        showToast('Veuillez sélectionner 3 boss valides.', 'warning');
+        return;
+      }
+
+      const maxGap = Math.max(0, parseInt(document.getElementById('inputMaxGap').value || '2', 10));
+      const numAlt = Math.max(1, parseInt(document.getElementById('inputNumAlt').value || '4', 10));
+
+      const diags = [];
+      const candidatesByBoss = bossIds.map((bid) => {
+        const rawList = state.clearsByBoss[bid] || [];
+        const diag = { total: rawList.length, valid: 0, exact: 0, missingChar: 0, overMaxGap: 0, invalidTeam: 0 };
+        const valid = [];
+        for (const c of rawList) {
+          const ev = evaluateClear(c, state.parsedBox, maxGap, diag);
+          if (ev !== null) valid.push(ev);
+        }
+        diags.push(diag);
+        return valid;
+      });
+
+      renderDiagnostics(bossIds, diags);
+
+      const ranked = solveTriplets(candidatesByBoss, 2500);
+      const { best, alternatives } = selectBestAndClosestCostAlternatives(ranked, numAlt);
+
+      const emptyState = document.getElementById('emptyState');
+      const resultsSection = document.getElementById('resultsSection');
+      const bestContainer = document.getElementById('bestTripletContainer');
+      const altContainer = document.getElementById('alternativesContainer');
+      const altCountBadge = document.getElementById('altCountBadge');
+
+      if (!best) {
+        emptyState.classList.remove('hidden');
+        resultsSection.classList.add('hidden');
+        showToast(
+          `Aucun triplet valide sans doublon (écart max = ${maxGap}). Regardez le diagnostic ci-dessus ou augmentez l'écart.`,
+          'error'
+        );
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      resultsSection.classList.remove('hidden');
+
+      bestContainer.innerHTML = renderTripletCard(
+        best,
+        bossIds,
+        'Meilleur Triplet Recommandé',
+        'Priorité absolue aux teams 100% dans votre box, puis temps total le plus rapide (cost limité calculé sans 4★ ni 5★ permanents).',
+        true,
+        null
+      );
+
+      altCountBadge.textContent = alternatives.length;
+      if (alternatives.length === 0) {
+        altContainer.innerHTML = `
+          <div class="glass-card rounded-2xl p-6 text-center text-sm text-slate-400">
+            Aucune autre combinaison valide n'a été trouvée pour ces critères.
+          </div>
+        `;
+      } else {
+        altContainer.innerHTML = alternatives
+          .map((alt, idx) =>
+            renderTripletCard(
+              alt,
+              bossIds,
+              `Alternative #${idx + 1} (Cost Limité : ${alt.total_cost})`,
+              `Écart de cost minimal par rapport au meilleur triplet (${Math.abs(alt.total_cost - best.total_cost)}).`,
+              false,
+              best
+            )
+          )
+          .join('');
+      }
+
+      showToast(`Calcul terminé : ${ranked.length} triplets valides évalués.`, 'success');
+    }
+
+    // =========================================================================
+    // 6. FILE LOADING & DEMO DATA
+    // =========================================================================
+    function handleGoodFileText(rawText, saveToStorage = true) {
+      try {
+        const { data, repaired } = safeParseJson(rawText);
+        if (!data || (!Array.isArray(data.characters) && !Array.isArray(data.weapons))) {
+          throw new Error('Structure GOOD invalide (characters/weapons manquants).');
+        }
+        state.goodData = data;
+        state.parsedBox = parseGoodBox(data);
+        updateGoodUI();
+
+        if (saveToStorage) {
+          try {
+            const slimGood = {
+              format: 'GOOD',
+              characters: data.characters || [],
+              weapons: data.weapons || [],
+            };
+            localStorage.setItem(STORAGE_KEY_GOOD, JSON.stringify(slimGood));
+          } catch (e) {
+            console.warn('localStorage plein:', e);
+          }
+        }
+
+        if (repaired) {
+          showToast('Fichier GOOD tronqué réparé automatiquement et chargé !', 'warning');
+        } else {
+          showToast('Box GOOD chargée avec succès.', 'success');
+        }
+
+        if (state.clearsByBoss) runOptimization();
+      } catch (err) {
+        showToast(`Erreur lecture GOOD JSON : ${err.message}`, 'error');
+      }
+    }
+
+    function handleClearsFileText(rawText, fileName = 'clears.json') {
+      try {
+        const { data } = safeParseJson(rawText);
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          throw new Error('Le fichier doit être un objet associant chaque boss_id à une liste de clears.');
+        }
+        state.clearsByBoss = data;
+        updateClearsUI(fileName);
+        showToast('Base de clears chargée avec succès.', 'success');
+        if (state.parsedBox) runOptimization();
+      } catch (err) {
+        showToast(`Erreur lecture Clears JSON : ${err.message}`, 'error');
+      }
+    }
+
+    function setupDropzone(dropzoneId, inputId, onFileRead) {
+      const dz = document.getElementById(dropzoneId);
+      const input = document.getElementById(inputId);
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dz.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dz.classList.add('dropzone-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        dz.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dz.classList.remove('dropzone-active');
+        });
+      });
+
+      dz.addEventListener('drop', (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => onFileRead(reader.result, file.name);
+        reader.readAsText(file, 'utf-8');
+      });
+
+      input.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => onFileRead(reader.result, file.name);
+        reader.readAsText(file, 'utf-8');
+      });
+    }
+
+    function loadDemoData() {
+      const demoGood = {
+        format: 'GOOD',
+        characters: [
+          { key: 'Mavuika', constellation: 2 },
+          { key: 'Citlali', constellation: 0 },
+          { key: 'Xilonen', constellation: 0 },
+          { key: 'Bennett', constellation: 6 },
+          { key: 'Neuvillette', constellation: 0 },
+          { key: 'Furina', constellation: 2 },
+          { key: 'KaedeharaKazuha', constellation: 0 },
+          { key: 'Jean', constellation: 5 },
+          { key: 'RaidenShogun', constellation: 2 },
+          { key: 'Xiangling', constellation: 6 },
+          { key: 'Xingqiu', constellation: 6 },
+          { key: 'Chevreuse', constellation: 5 },
+          { key: 'Fischl', constellation: 6 },
+          { key: 'Mona', constellation: 6 },
+        ],
+        weapons: [
+          { key: 'AThousandBlazingSuns', refinement: 1, rarity: 5 },
+          { key: 'AquilaFavonia', refinement: 1, rarity: 5 },
+          { key: 'SkywardHarp', refinement: 1, rarity: 5 },
+          { key: 'ThrillingTalesOfDragonSlayers', refinement: 5, rarity: 3 },
+          { key: 'FavoniusSword', refinement: 5, rarity: 4 },
+          { key: 'FavoniusLance', refinement: 5, rarity: 4 },
+          { key: 'TheCatch', refinement: 5, rarity: 4 },
+          { key: 'SacrificialSword', refinement: 5, rarity: 4 },
+        ],
+      };
+
+      const demoClears = {
+        '78a5bbe1-4fae-4512-b77d-af639d9aae95': [
+          {
+            cost: 6,
+            time_seconds: 95,
+            team: [
+              { character: 'Mavuika', constellation: 2, weapon: 'A Thousand Blazing Suns', refinement: 1 },
+              { character: 'Citlali', constellation: 0, weapon: 'Thrilling Tales of Dragon Slayers', refinement: 5 },
+              { character: 'Xilonen', constellation: 0, weapon: 'Favonius Sword', refinement: 5 },
+              { character: 'Bennett', constellation: 6, weapon: 'Aquila Favonia', refinement: 1 },
+            ],
+          },
+          {
+            cost: 5,
+            time_seconds: 108,
+            team: [
+              { character: 'Mavuika', constellation: 2, weapon: 'A Thousand Blazing Suns', refinement: 1 },
+              { character: 'Citlali', constellation: 0, weapon: 'Thrilling Tales of Dragon Slayers', refinement: 5 },
+              { character: 'Mona', constellation: 6, weapon: 'Thrilling Tales of Dragon Slayers', refinement: 5 },
+              { character: 'Bennett', constellation: 6, weapon: 'Aquila Favonia', refinement: 1 },
+            ],
+          },
+        ],
+        '9565a2b2-c768-4308-8460-1f7d6ff65877': [
+          {
+            cost: 5,
+            time_seconds: 102,
+            team: [
+              { character: 'Neuvillette', constellation: 0, weapon: 'Prototype Amber', refinement: 5 },
+              { character: 'Furina', constellation: 2, weapon: 'Favonius Sword', refinement: 5 },
+              { character: 'Kaedehara Kazuha', constellation: 0, weapon: 'Favonius Sword', refinement: 5 },
+              { character: 'Jean', constellation: 5, weapon: 'Favonius Sword', refinement: 5 },
+            ],
+          },
+        ],
+        'cc726585-3246-4730-8003-611e07669d99': [
+          {
+            cost: 3,
+            time_seconds: 112,
+            team: [
+              { character: 'Raiden Shogun', constellation: 2, weapon: 'The Catch', refinement: 5 },
+              { character: 'Chevreuse', constellation: 5, weapon: 'Favonius Lance', refinement: 5 },
+              { character: 'Xiangling', constellation: 6, weapon: 'Favonius Lance', refinement: 5 },
+              { character: 'Fischl', constellation: 6, weapon: 'Skyward Harp', refinement: 1 },
+            ],
+          },
+          {
+            cost: 3,
+            time_seconds: 116,
+            team: [
+              { character: 'Raiden Shogun', constellation: 2, weapon: 'The Catch', refinement: 5 },
+              { character: 'Xingqiu', constellation: 6, weapon: 'Sacrificial Sword', refinement: 5 },
+              { character: 'Xiangling', constellation: 6, weapon: 'Favonius Lance', refinement: 5 },
+              { character: 'Fischl', constellation: 6, weapon: 'Skyward Harp', refinement: 1 },
+            ],
+          },
+        ],
+      };
+
+      handleGoodFileText(JSON.stringify(demoGood), false);
+      handleClearsFileText(JSON.stringify(demoClears), 'demo_stygian_clears.json');
+      showToast('Données de démonstration chargées !', 'info');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupDropzone('dropzoneGood', 'inputGoodFile', (txt) => handleGoodFileText(txt, true));
+      setupDropzone('dropzoneClears', 'inputClearsFile', (txt, name) => handleClearsFileText(txt, name));
+
+      document.getElementById('btnClearGood').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY_GOOD);
+        state.goodData = null;
+        state.parsedBox = null;
+        document.getElementById('inputGoodFile').value = '';
+        updateGoodUI();
+        showToast('Box GOOD supprimée du navigateur.', 'info');
+      });
+
+      const RULE_STYLES = {
+        ignore4Star: { active: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', dot: 'bg-emerald-400' },
+        ignoreStandard5Star: { active: 'bg-teal-500/15 text-teal-300 border-teal-500/40', dot: 'bg-teal-400' },
+        prioritizeExactBox: { active: 'bg-sky-500/15 text-sky-300 border-sky-500/40', dot: 'bg-sky-400' },
+        closestCostAlternatives: { active: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40', dot: 'bg-cyan-400' },
+        uniqueChars12: { active: 'bg-purple-500/15 text-purple-300 border-purple-500/40', dot: 'bg-purple-400' },
+      };
+
+      function syncRuleButtonsUI() {
+        document.querySelectorAll('.rule-toggle').forEach((btn) => {
+          const ruleKey = btn.dataset.rule;
+          const isOn = Boolean(state.costRules[ruleKey]);
+          const dot = btn.querySelector('.rule-dot');
+          btn.setAttribute('aria-pressed', String(isOn));
+
+          // Reset classes
+          btn.className = 'rule-toggle px-2.5 py-1 rounded-full border transition cursor-pointer inline-flex items-center gap-1.5 font-medium';
+          if (isOn) {
+            const style = RULE_STYLES[ruleKey] || { active: 'bg-violet-500/20 text-violet-200 border-violet-500/40', dot: 'bg-violet-400' };
+            btn.className += ` ${style.active}`;
+            if (dot) dot.className = `rule-dot w-1.5 h-1.5 rounded-full ${style.dot}`;
+          } else {
+            btn.className += ' bg-abyss-900/80 text-slate-500 border-slate-700/70 line-through opacity-75 hover:opacity-100';
+            if (dot) dot.className = 'rule-dot w-1.5 h-1.5 rounded-full bg-slate-600';
+          }
+        });
+      }
+
+      document.querySelectorAll('.rule-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ruleKey = btn.dataset.rule;
+          state.costRules[ruleKey] = !state.costRules[ruleKey];
+          syncRuleButtonsUI();
+          if (state.parsedBox && state.clearsByBoss) {
+            runOptimization();
+          }
+        });
+      });
+      syncRuleButtonsUI();
+
+      document.getElementById('btnCompute').addEventListener('click', runOptimization);
+      document.getElementById('btnLoadDemo').addEventListener('click', loadDemoData);
+
+      const savedGood = localStorage.getItem(STORAGE_KEY_GOOD);
+      if (savedGood) {
+        try {
+          const parsed = JSON.parse(savedGood);
+          state.goodData = parsed;
+          state.parsedBox = parseGoodBox(parsed);
+          updateGoodUI();
+        } catch (_) {
+          localStorage.removeItem(STORAGE_KEY_GOOD);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
