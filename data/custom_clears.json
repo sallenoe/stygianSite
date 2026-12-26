@@ -1,4 +1,6 @@
 {
+  "6e691fe5-fe1b-44eb-aecd-cf76b87fe41c": [
+{
       "id": "customclear1",
       "boss_id": "6e691fe5-fe1b-44eb-aecd-cf76b87fe41c",
       "version_id": "0daa885d-9ee5-441c-9218-1370f7576062",
@@ -60,3 +62,5 @@
         }
       ]
     }
+  ]
+}
