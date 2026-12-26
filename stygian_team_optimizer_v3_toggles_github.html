@@ -157,7 +157,12 @@
               <p class="text-xs text-slate-400">Ex: <code class="text-indigo-300">stygian_all_bosses_Dire_clean.json</code></p>
             </div>
           </div>
-          <span id="clearsFileName" class="hidden text-xs px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-200 border border-indigo-500/30 truncate max-w-[180px]"></span>
+          <div class="flex items-center gap-2">
+            <button id="btnSyncGitHub" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-500/30 transition cursor-pointer">
+              Sync GitHub
+            </button>
+            <span id="clearsFileName" class="hidden text-xs px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-200 border border-indigo-500/30 truncate max-w-[180px]"></span>
+          </div>
         </div>
 
         <label for="inputClearsFile" class="mt-2 flex flex-col items-center justify-center border-2 border-dashed border-indigo-500/30 hover:border-indigo-400/60 rounded-xl p-5 text-center cursor-pointer transition bg-abyss-900/50">
@@ -303,6 +308,9 @@
     // 1. CONSTANTS & REFERENCE LISTS (4★ & 5★ PERMANENTS IGNORED IN COST)
     // =========================================================================
     const STORAGE_KEY_GOOD = 'stygian_optimizer_good_box_v2';
+    const GITHUB_CLEARS_URL =
+      'https://raw.githubusercontent.com/sallenoe/stygianSite/master/data/stygian_all_bosses_Dire_clean.json';
+    const STORAGE_KEY_CLEARS_CACHE = 'stygian_clears_cache_v1';
 
     const DEFAULT_BOSS_IDS = [
       '78a5bbe1-4fae-4512-b77d-af639d9aae95',
@@ -546,13 +554,12 @@
           if (diag) diag.invalidTeam++;
           return null;
         }
-        // Gestion générique du Voyageur (Traveler vs TravelerCryo/Pyro/etc.)
         if (!(cKey in charCons) && isTravelerKey(cKey) && ('traveler' in charCons)) {
           cKey = 'traveler';
         }
         if (!(cKey in charCons)) {
           if (diag) diag.missingChar++;
-          return null; // Personnage non possédé = éliminatoire
+          return null;
         }
         if (teamChars.has(cKey)) {
           if (diag) diag.invalidTeam++;
@@ -566,7 +573,6 @@
 
         let charGap = false;
         if (!charCat.ignored) {
-          // Cost limité : 1 (perso) + constellation requise
           limitedCost += 1 + reqC;
           if (ownC < reqC) {
             deltaCTotal += reqC - ownC;
@@ -584,7 +590,6 @@
         let ownR = wKey in weaponRef ? weaponRef[wKey] : null;
 
         if (!weapCat.ignored) {
-          // Cost limité : raffinement requis de l'arme 5★ limitée
           limitedCost += reqR;
           if (!wKey || !(wKey in weaponRef)) {
             missingWeapons += 1;
@@ -649,8 +654,8 @@
         missing_weapons: missingWeapons,
         total_gap: totalGap,
         time_seconds: timeSec,
-        cost: limitedCost,      // Cost recalculé sans 4★ ni 5★ permanents
-        raw_cost: rawCost,      // Cost brut d'origine (affiché en info)
+        cost: limitedCost,
+        raw_cost: rawCost,
         gaps,
       };
     }
@@ -675,7 +680,6 @@
         })
       );
 
-      // Limiter le nombre de candidats par boss si énorme pour garder la réactivité navigateur
       const cappedLists = sortedLists.map((lst) => (lst.length > 220 ? lst.slice(0, 220) : lst));
 
       const minTimeFrom = [0, 0, 0];
@@ -762,9 +766,6 @@
       const best = rankedTriplets[0];
       const bestCost = best.total_cost;
 
-      // Meilleures alternatives les plus proches en cost (limité),
-      // avec des niveaux de cost distincts en priorité, puis par écart |cost - bestCost| croissant,
-      // puis 100% dans la box, puis temps total croissant.
       const others = rankedTriplets.slice(1).sort((a, b) => {
         if (state.costRules.closestCostAlternatives) {
           const diffA = Math.abs(a.total_cost - bestCost);
@@ -780,7 +781,6 @@
       const alternatives = [];
       const usedRefs = new Set();
 
-      // 1er passage : un représentant optimal par cost distinct le plus proche
       for (const trip of others) {
         if (!seenCosts.has(trip.total_cost)) {
           alternatives.push(trip);
@@ -792,7 +792,6 @@
         }
       }
 
-      // 2e passage : compléter avec d'autres compositions proches si moins de N costs distincts
       for (const trip of others) {
         if (!usedRefs.has(trip)) {
           alternatives.push(trip);
@@ -1170,7 +1169,7 @@
     }
 
     // =========================================================================
-    // 6. FILE LOADING & DEMO DATA
+    // 6. FILE LOADING, GITHUB SYNC & DEMO DATA
     // =========================================================================
     function handleGoodFileText(rawText, saveToStorage = true) {
       try {
@@ -1219,6 +1218,43 @@
         if (state.parsedBox) runOptimization();
       } catch (err) {
         showToast(`Erreur lecture Clears JSON : ${err.message}`, 'error');
+      }
+    }
+
+    async function loadClearsFromGitHub({ silent = false, useCacheFallback = true } = {}) {
+      const url = `${GITHUB_CLEARS_URL}?t=${Date.now()}`;
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rawText = await res.text();
+
+        try {
+          localStorage.setItem(
+            STORAGE_KEY_CLEARS_CACHE,
+            JSON.stringify({ savedAt: Date.now(), rawText })
+          );
+        } catch (_) {
+          // Ignore si le JSON dépasse le quota localStorage
+        }
+
+        handleClearsFileText(rawText, 'github:master/data/stygian_all_bosses_Dire_clean.json');
+      } catch (err) {
+        if (useCacheFallback) {
+          const cached = localStorage.getItem(STORAGE_KEY_CLEARS_CACHE);
+          if (cached) {
+            try {
+              const { rawText } = JSON.parse(cached);
+              if (rawText) {
+                handleClearsFileText(rawText, 'cache_local_clears.json');
+                if (!silent) showToast('GitHub inaccessible : cache local utilisé.', 'warning');
+                return;
+              }
+            } catch (_) {}
+          }
+        }
+        if (!silent) {
+          showToast(`Sync GitHub impossible : ${err.message}`, 'error');
+        }
       }
     }
 
@@ -1382,7 +1418,6 @@
           const dot = btn.querySelector('.rule-dot');
           btn.setAttribute('aria-pressed', String(isOn));
 
-          // Reset classes
           btn.className = 'rule-toggle px-2.5 py-1 rounded-full border transition cursor-pointer inline-flex items-center gap-1.5 font-medium';
           if (isOn) {
             const style = RULE_STYLES[ruleKey] || { active: 'bg-violet-500/20 text-violet-200 border-violet-500/40', dot: 'bg-violet-400' };
@@ -1409,6 +1444,9 @@
 
       document.getElementById('btnCompute').addEventListener('click', runOptimization);
       document.getElementById('btnLoadDemo').addEventListener('click', loadDemoData);
+      document.getElementById('btnSyncGitHub')?.addEventListener('click', () => {
+        loadClearsFromGitHub({ silent: false, useCacheFallback: true });
+      });
 
       const savedGood = localStorage.getItem(STORAGE_KEY_GOOD);
       if (savedGood) {
@@ -1421,6 +1459,8 @@
           localStorage.removeItem(STORAGE_KEY_GOOD);
         }
       }
+
+      loadClearsFromGitHub({ silent: true, useCacheFallback: true });
     });
   </script>
 </body>
