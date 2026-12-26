@@ -76517,5 +76517,56 @@
         }
       ]
     }
+  ],
+  "tags": [],
+  "team": [
+    {
+      "character_id": "264264a7-882e-4cc8-bba2-136143f696bd",
+      "character": "Nefer",
+      "rarity": 5,
+      "limited": true,
+      "constellation": 4,
+      "weapon_id": "7a85fbe8-e345-4110-b551-5b8d90e906ca",
+      "weapon": "Reliquary of Truth",
+      "weapon_rarity": 5,
+      "weapon_limited": true,
+      "refinement": 1
+    },
+    {
+      "character_id": "27f3803a-1695-487a-859a-b174f636a9da",
+      "character": "Lauma",
+      "rarity": 5,
+      "limited": true,
+      "constellation": 2,
+      "weapon_id": "1f3911ce-8780-4fc2-ac75-8650159ec64c",
+      "weapon": "Etherlight Spindlelute",
+      "weapon_rarity": 4,
+      "weapon_limited": false,
+      "refinement": 5
+    },
+    {
+      "character_id": "c4e4d1f4-29e5-4728-b707-fcb1b3d276de",
+      "character": "Columbina",
+      "rarity": 5,
+      "limited": true,
+      "constellation": 0,
+      "weapon_id": "527f9014-72a2-4a79-9cc6-6f4e293c4dfa",
+      "weapon": "Favonius Codex",
+      "weapon_rarity": 4,
+      "weapon_limited": false,
+      "refinement": 5
+    },
+    {
+      "character_id": "6e9a72ec-93be-4369-bb87-e9df1dfafb79",
+      "character": "Bennett",
+      "rarity": 4,
+      "limited": false,
+      "constellation": 6,
+      "weapon_id": "b1b83270-695a-43a7-8ccf-fc7b480c84ab",
+      "weapon": "Sapwood Blade",
+      "weapon_rarity": 4,
+      "weapon_limited": false,
+      "refinement": 5
+    }
   ]
 }
