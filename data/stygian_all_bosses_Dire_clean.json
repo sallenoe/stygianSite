@@ -74,7 +74,9 @@
       "time_seconds": 107,
       "is_verified": true,
       "link": "https://www.bilibili.com/video/BV1TGUmznEay/?vd_source=ec9eefe18206975b92ce3d86bd8b96f2",
-      "tags": [],
+      "tags": [
+        "FPS Unlocker"
+      ],
       "team": [
         {
           "character_id": "1a7c2534-c4ac-4c23-8644-3b747b49667f",
@@ -749,6 +751,68 @@
           "weapon_rarity": 4,
           "weapon_limited": false,
           "refinement": 5
+        }
+      ]
+    },
+    {
+      "id": "bcf69ba5-f471-4684-baac-eefb6520b45d",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 5,
+      "limited_cost": 5,
+      "time_seconds": 114,
+      "is_verified": true,
+      "link": "https://m.youtube.com/watch?v=OlkK0f3zYtg&pp=iggUQAFKEGhsNHdDLUdUZ0o0SVlqV0s%3D&ra=m",
+      "tags": [],
+      "team": [
+        {
+          "character_id": "35028b8b-cc93-4ed8-b5ec-fe81b0453eca",
+          "character": "Anastasya",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "4af04cec-4276-4282-8484-7c6d83c20a8d",
+          "weapon": "Silverdawn",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "890208b3-8370-47ba-9c43-aaf635335fd9",
+          "character": "Alyosha",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "ece19395-2620-454c-b700-a2a75dc5641d",
+          "weapon": "Favonius Lance",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "9f6b3e0d-756c-475e-b539-fff4303cf006",
+          "character": "Odette",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "ec02e241-4cbf-4cb4-99ab-bc60e41706ec",
+          "weapon": "Exaiphanes Blade",
+          "weapon_rarity": 5,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "0149e337-ab4c-4f6f-9634-6c9c7b60a614",
+          "character": "Diona",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "ded4d8ff-28bb-47ed-916f-8206d61888e3",
+          "weapon": "Breezeborne Refrain",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 1
         }
       ]
     },
@@ -3649,6 +3713,68 @@
       ]
     },
     {
+      "id": "80d478be-63dd-4580-9d0b-1d00c4da72c5",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 7.5,
+      "limited_cost": 6,
+      "time_seconds": 120,
+      "is_verified": true,
+      "link": "https://www.youtube.com/watch?v=94t4DT7UeTI",
+      "tags": [],
+      "team": [
+        {
+          "character_id": "1a7c2534-c4ac-4c23-8644-3b747b49667f",
+          "character": "Cryo MC",
+          "rarity": 5,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "ec02e241-4cbf-4cb4-99ab-bc60e41706ec",
+          "weapon": "Exaiphanes Blade",
+          "weapon_rarity": 5,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "9f6b3e0d-756c-475e-b539-fff4303cf006",
+          "character": "Odette",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 3,
+          "weapon_id": "3f68f653-0c4b-46d7-8ae4-e5e43d899d0b",
+          "weapon": "Emberwell",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "220a16ee-080d-4b99-aa78-495f9762d61a",
+          "character": "Danica",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "5d0b81e0-c815-4695-b379-315ff8e3a6d4",
+          "weapon": "Wolf's Gravestone",
+          "weapon_rarity": 5,
+          "weapon_limited": false,
+          "refinement": 1
+        },
+        {
+          "character_id": "401d2832-438d-4e77-9a8b-2f975c9f6af4",
+          "character": "Yae Miko",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 1,
+          "weapon_id": "bfd36b97-1f94-4975-bec4-7568d11148b3",
+          "weapon": "Winter's Heavy Heart",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 1
+        }
+      ]
+    },
+    {
       "id": "0a953c69-a15b-4dbf-8cc2-2eba251d7dfb",
       "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
       "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
@@ -5160,6 +5286,70 @@
       ]
     },
     {
+      "id": "7367b3b5-d299-43ea-bd3a-66d4842f7dff",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 8.5,
+      "limited_cost": 8,
+      "time_seconds": 114,
+      "is_verified": true,
+      "link": "https://www.youtube.com/watch?v=CMR7Dk29vcI&t=245s",
+      "tags": [
+        "60 FPS"
+      ],
+      "team": [
+        {
+          "character_id": "9191ea80-3186-498f-8b2a-09fc0bef9a0d",
+          "character": "Sandrone",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "d95fa6aa-7f17-4d9b-94ba-d432347d1830",
+          "weapon": "A Teaspoon of Transcendence",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "9f6b3e0d-756c-475e-b539-fff4303cf006",
+          "character": "Odette",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "5d64d5f3-43af-42a0-aa41-edb3e8387e00",
+          "weapon": "Light of Foliar Incision",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "35028b8b-cc93-4ed8-b5ec-fe81b0453eca",
+          "character": "Anastasya",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "ded4d8ff-28bb-47ed-916f-8206d61888e3",
+          "weapon": "Breezeborne Refrain",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "220a16ee-080d-4b99-aa78-495f9762d61a",
+          "character": "Danica",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "5d0b81e0-c815-4695-b379-315ff8e3a6d4",
+          "weapon": "Wolf's Gravestone",
+          "weapon_rarity": 5,
+          "weapon_limited": false,
+          "refinement": 1
+        }
+      ]
+    },
+    {
       "id": "b5251b61-dd7d-478c-a290-d65508b0272f",
       "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
       "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
@@ -5850,6 +6040,70 @@
           "constellation": 0,
           "weapon_id": "22b1057f-bc41-4921-a212-eb4dcb8ca923",
           "weapon": "Azurelight",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        }
+      ]
+    },
+    {
+      "id": "0ad35957-a71c-43bf-be92-3ac9a8a92cce",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 9,
+      "limited_cost": 9,
+      "time_seconds": 117,
+      "is_verified": true,
+      "link": "https://youtu.be/8KUyaGxcmJ8",
+      "tags": [
+        "60 FPS"
+      ],
+      "team": [
+        {
+          "character_id": "35028b8b-cc93-4ed8-b5ec-fe81b0453eca",
+          "character": "Anastasya",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "5121baed-5007-4973-9d7b-cf1eb2b004c7",
+          "weapon": "The First Great Magic",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "add287e1-ba04-4237-98a7-b40607d72d76",
+          "character": "Mitya",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "922870a3-d2a1-49bc-b925-c7667d0308e7",
+          "weapon": "A Thousand Floating Dreams",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "220a16ee-080d-4b99-aa78-495f9762d61a",
+          "character": "Danica",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "d9b4fdce-7573-44e9-a656-3ac4fe73fc6f",
+          "weapon": "Ultimate Overlord's Mega Magic Sword",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "9f6b3e0d-756c-475e-b539-fff4303cf006",
+          "character": "Odette",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "edc1c8af-706a-4367-a616-c0eae1a0937a",
+          "weapon": "Haran Geppaku Futsu",
           "weapon_rarity": 5,
           "weapon_limited": true,
           "refinement": 1
@@ -6799,6 +7053,68 @@
           "weapon_rarity": 3,
           "weapon_limited": false,
           "refinement": 5
+        }
+      ]
+    },
+    {
+      "id": "98a7731e-7e64-4e53-a47a-77c8181a2625",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 9.5,
+      "limited_cost": 8,
+      "time_seconds": 120,
+      "is_verified": true,
+      "link": "https://youtu.be/7WTGC-3ku6E",
+      "tags": [],
+      "team": [
+        {
+          "character_id": "35028b8b-cc93-4ed8-b5ec-fe81b0453eca",
+          "character": "Anastasya",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "4af04cec-4276-4282-8484-7c6d83c20a8d",
+          "weapon": "Silverdawn",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "401d2832-438d-4e77-9a8b-2f975c9f6af4",
+          "character": "Yae Miko",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "7a85fbe8-e345-4110-b551-5b8d90e906ca",
+          "weapon": "Reliquary of Truth",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "220a16ee-080d-4b99-aa78-495f9762d61a",
+          "character": "Danica",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "5d0b81e0-c815-4695-b379-315ff8e3a6d4",
+          "weapon": "Wolf's Gravestone",
+          "weapon_rarity": 5,
+          "weapon_limited": false,
+          "refinement": 1
+        },
+        {
+          "character_id": "9f6b3e0d-756c-475e-b539-fff4303cf006",
+          "character": "Odette",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "22b1057f-bc41-4921-a212-eb4dcb8ca923",
+          "weapon": "Azurelight",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
         }
       ]
     },
@@ -7942,6 +8258,70 @@
       ]
     },
     {
+      "id": "b9510d94-bbae-4d53-af25-8682f3d94d04",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 11,
+      "limited_cost": 11,
+      "time_seconds": 84,
+      "is_verified": true,
+      "link": "https://www.youtube.com/watch?v=4sLeq9bm4MI",
+      "tags": [
+        "60 FPS"
+      ],
+      "team": [
+        {
+          "character_id": "35028b8b-cc93-4ed8-b5ec-fe81b0453eca",
+          "character": "Anastasya",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 6,
+          "weapon_id": "4af04cec-4276-4282-8484-7c6d83c20a8d",
+          "weapon": "Silverdawn",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "220a16ee-080d-4b99-aa78-495f9762d61a",
+          "character": "Danica",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "d9b4fdce-7573-44e9-a656-3ac4fe73fc6f",
+          "weapon": "Ultimate Overlord's Mega Magic Sword",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "9f6b3e0d-756c-475e-b539-fff4303cf006",
+          "character": "Odette",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "22b1057f-bc41-4921-a212-eb4dcb8ca923",
+          "weapon": "Azurelight",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "890208b3-8370-47ba-9c43-aaf635335fd9",
+          "character": "Alyosha",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "ece19395-2620-454c-b700-a2a75dc5641d",
+          "weapon": "Favonius Lance",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        }
+      ]
+    },
+    {
       "id": "3fdf657c-0bf4-43dc-a3da-af64ef2122cb",
       "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
       "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
@@ -8190,6 +8570,68 @@
       ]
     },
     {
+      "id": "879b6554-d416-49a3-b102-ff988ccfb317",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 11,
+      "limited_cost": 10,
+      "time_seconds": 106,
+      "is_verified": true,
+      "link": "https://www.youtube.com/watch?v=AJs9nXvr-KA",
+      "tags": [],
+      "team": [
+        {
+          "character_id": "9191ea80-3186-498f-8b2a-09fc0bef9a0d",
+          "character": "Sandrone",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "b79bcca8-b3ec-43c2-b68e-88b75adbd410",
+          "weapon": "A Thousand Blazing Suns",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "401d2832-438d-4e77-9a8b-2f975c9f6af4",
+          "character": "Yae Miko",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 1,
+          "weapon_id": "7a85fbe8-e345-4110-b551-5b8d90e906ca",
+          "weapon": "Reliquary of Truth",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "9f6b3e0d-756c-475e-b539-fff4303cf006",
+          "character": "Odette",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "ebd4930d-f2f0-4d8d-9619-3a56bb96a722",
+          "weapon": "Whitelake Frostfeather",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "35028b8b-cc93-4ed8-b5ec-fe81b0453eca",
+          "character": "Anastasya",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 1,
+          "weapon_id": "ded4d8ff-28bb-47ed-916f-8206d61888e3",
+          "weapon": "Breezeborne Refrain",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 3
+        }
+      ]
+    },
+    {
       "id": "abf7ae2e-37b0-4ec4-a7da-2da50db2cda3",
       "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
       "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
@@ -8248,6 +8690,71 @@
           "weapon_rarity": 5,
           "weapon_limited": true,
           "refinement": 1
+        }
+      ]
+    },
+    {
+      "id": "71614ab6-484b-4131-8b78-95569945cae8",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 11,
+      "limited_cost": 11,
+      "time_seconds": 115,
+      "is_verified": true,
+      "link": "https://www.youtube.com/shorts/QoC7_7D6gng",
+      "tags": [
+        "60 FPS",
+        "Hard Combo"
+      ],
+      "team": [
+        {
+          "character_id": "b674edb8-b799-4700-bdf1-3a7d3c1542f1",
+          "character": "Mavuika",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "b79bcca8-b3ec-43c2-b68e-88b75adbd410",
+          "weapon": "A Thousand Blazing Suns",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "60fdffaa-b2bb-417a-b494-596953bbdd49",
+          "character": "Citlali",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "94a57fd1-24eb-49b5-bc81-a04c400bf8b0",
+          "weapon": "Starcaller's Watch",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "2228ca78-7cd9-4f92-807d-14fb05b26a45",
+          "character": "Xilonen",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "85a62fca-5c6e-47e9-a7e0-c10f34029651",
+          "weapon": "Favonius Sword",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "23524771-fb15-498b-9786-dce930b96be4",
+          "character": "Sucrose",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "8f3250dd-1e3c-4045-bf71-665407c5f29e",
+          "weapon": "Thrilling Tales of Dragon Slayers",
+          "weapon_rarity": 3,
+          "weapon_limited": false,
+          "refinement": 5
         }
       ]
     },
@@ -9448,6 +9955,70 @@
       ]
     },
     {
+      "id": "3e492475-8801-4e45-b714-516d56f95f78",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 14,
+      "limited_cost": 14,
+      "time_seconds": 115,
+      "is_verified": true,
+      "link": "https://youtu.be/vkanzxpAPRI",
+      "tags": [
+        "120 FPS"
+      ],
+      "team": [
+        {
+          "character_id": "8ebb554b-ed5f-450f-a074-bdf07ada7cd4",
+          "character": "Skirk",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "22b1057f-bc41-4921-a212-eb4dcb8ca923",
+          "weapon": "Azurelight",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 2
+        },
+        {
+          "character_id": "ba7dbfd4-650f-4c50-a5d9-9c359ad138c0",
+          "character": "Furina",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 3,
+          "weapon_id": "85a62fca-5c6e-47e9-a7e0-c10f34029651",
+          "weapon": "Favonius Sword",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "b15b766e-4a8b-474b-8f76-85b4e8e42013",
+          "character": "Escoffier",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "80f9c277-a1a7-4aeb-b493-79420ab261ef",
+          "weapon": "Symphonist of Scents",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "6e468e77-f59a-4e1b-9fdd-9c2593e58a5b",
+          "character": "Vodyanitsa",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 1,
+          "weapon_id": "ce9b1372-6da5-4b3e-858a-0ba7cfd58f95",
+          "weapon": "Hymn of the Maelstrom",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        }
+      ]
+    },
+    {
       "id": "1a97bc75-8623-4d0f-8995-be01b05c7755",
       "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
       "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
@@ -9754,6 +10325,71 @@
           "weapon_id": "85a62fca-5c6e-47e9-a7e0-c10f34029651",
           "weapon": "Favonius Sword",
           "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        }
+      ]
+    },
+    {
+      "id": "ab3b6ec3-4208-4318-8dd8-b77ffa21ee2c",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 15,
+      "limited_cost": 13,
+      "time_seconds": 116,
+      "is_verified": true,
+      "link": "https://youtu.be/u3elW3gYvdA",
+      "tags": [
+        "FPS Unlocker",
+        "Theatre Buff"
+      ],
+      "team": [
+        {
+          "character_id": "8ebb554b-ed5f-450f-a074-bdf07ada7cd4",
+          "character": "Skirk",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 6,
+          "weapon_id": "22b1057f-bc41-4921-a212-eb4dcb8ca923",
+          "weapon": "Azurelight",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 2
+        },
+        {
+          "character_id": "ba7dbfd4-650f-4c50-a5d9-9c359ad138c0",
+          "character": "Furina",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "85a62fca-5c6e-47e9-a7e0-c10f34029651",
+          "weapon": "Favonius Sword",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "b15b766e-4a8b-474b-8f76-85b4e8e42013",
+          "character": "Escoffier",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 1,
+          "weapon_id": "80f9c277-a1a7-4aeb-b493-79420ab261ef",
+          "weapon": "Symphonist of Scents",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "a9353798-cceb-426c-99d2-46c726834c68",
+          "character": "Mona",
+          "rarity": 5,
+          "limited": false,
+          "constellation": 3,
+          "weapon_id": "8f3250dd-1e3c-4045-bf71-665407c5f29e",
+          "weapon": "Thrilling Tales of Dragon Slayers",
+          "weapon_rarity": 3,
           "weapon_limited": false,
           "refinement": 5
         }
@@ -10766,6 +11402,71 @@
           "constellation": 0,
           "weapon_id": "76f5a4ec-b956-44f6-9759-fbd5d70a9165",
           "weapon": "Torrents of Spring",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        }
+      ]
+    },
+    {
+      "id": "44d5a877-08ce-4997-a226-047386b866bf",
+      "boss_id": "1f96a7e4-a173-48c5-ba10-e47362a60746",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 19,
+      "limited_cost": 19,
+      "time_seconds": 68,
+      "is_verified": true,
+      "link": "https://youtu.be/NPaWfqned50?si=xL-Ep7BLmEH4Ue9C",
+      "tags": [
+        "FPS Unlocker",
+        "Overlevel"
+      ],
+      "team": [
+        {
+          "character_id": "8ebb554b-ed5f-450f-a074-bdf07ada7cd4",
+          "character": "Skirk",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 6,
+          "weapon_id": "22b1057f-bc41-4921-a212-eb4dcb8ca923",
+          "weapon": "Azurelight",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "ba7dbfd4-650f-4c50-a5d9-9c359ad138c0",
+          "character": "Furina",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 3,
+          "weapon_id": "85a62fca-5c6e-47e9-a7e0-c10f34029651",
+          "weapon": "Favonius Sword",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "b15b766e-4a8b-474b-8f76-85b4e8e42013",
+          "character": "Escoffier",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 1,
+          "weapon_id": "80f9c277-a1a7-4aeb-b493-79420ab261ef",
+          "weapon": "Symphonist of Scents",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "6e468e77-f59a-4e1b-9fdd-9c2593e58a5b",
+          "character": "Vodyanitsa",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "ce9b1372-6da5-4b3e-858a-0ba7cfd58f95",
+          "weapon": "Hymn of the Maelstrom",
           "weapon_rarity": 5,
           "weapon_limited": true,
           "refinement": 1
@@ -24031,6 +24732,72 @@
       ]
     },
     {
+      "id": "3c6a9a49-4825-4f2e-ba3d-bc6e1f4db441",
+      "boss_id": "6e691fe5-fe1b-44eb-aecd-cf76b87fe41c",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 6,
+      "limited_cost": 4,
+      "time_seconds": 90,
+      "is_verified": true,
+      "link": "https://youtu.be/TyaOQFxCEa8?si=dNzNaxCFvdYTTrHt",
+      "tags": [
+        "60 FPS",
+        "Low Ping",
+        "No Builds"
+      ],
+      "team": [
+        {
+          "character_id": "aae3c67e-fac4-41b0-9f9a-da386a7024dd",
+          "character": "Mizuki",
+          "rarity": 5,
+          "limited": false,
+          "constellation": 3,
+          "weapon_id": "0d949930-e5fe-493c-8222-e63f28a475d2",
+          "weapon": "Starsealed Edict",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "35028b8b-cc93-4ed8-b5ec-fe81b0453eca",
+          "character": "Anastasya",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "ded4d8ff-28bb-47ed-916f-8206d61888e3",
+          "weapon": "Breezeborne Refrain",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 3
+        },
+        {
+          "character_id": "1a7c2534-c4ac-4c23-8644-3b747b49667f",
+          "character": "Cryo MC",
+          "rarity": 5,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "ec02e241-4cbf-4cb4-99ab-bc60e41706ec",
+          "weapon": "Exaiphanes Blade",
+          "weapon_rarity": 5,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "86791679-5dd2-436e-821b-a4bc6a1e9fdd",
+          "character": "Faruzan",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "b3edfa0c-466d-47b7-a411-51f4774d94c4",
+          "weapon": "Favonius Warbow",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        }
+      ]
+    },
+    {
       "id": "e2b7a273-be31-4542-80fa-126979bf26ca",
       "boss_id": "6e691fe5-fe1b-44eb-aecd-cf76b87fe41c",
       "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
@@ -32564,6 +33331,68 @@
           "weapon_rarity": 5,
           "weapon_limited": true,
           "refinement": 1
+        }
+      ]
+    },
+    {
+      "id": "cd8b0c97-ab01-4425-8130-597b98eb87e3",
+      "boss_id": "6e691fe5-fe1b-44eb-aecd-cf76b87fe41c",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 8,
+      "limited_cost": 8,
+      "time_seconds": 120,
+      "is_verified": true,
+      "link": "https://www.youtube.com/watch?v=AJs9nXvr-KA",
+      "tags": [],
+      "team": [
+        {
+          "character_id": "95aa4cf1-5cfd-45f1-abd5-7e12a024fe17",
+          "character": "Flins",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "42e90947-73d4-4776-beda-b5789a44680c",
+          "weapon": "Bloodsoaked Ruins",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "c4e4d1f4-29e5-4728-b707-fcb1b3d276de",
+          "character": "Columbina",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "dfb3fd29-eef3-4cc6-8972-4985a145f08a",
+          "weapon": "Nocturne's Curtain Call",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "14a01611-d1aa-484a-ad76-eaac5efb2a26",
+          "character": "Ineffa",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "27d58264-9a3e-44aa-9be4-5119e664f8d4",
+          "weapon": "Fractured Halo",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "1a7c2534-c4ac-4c23-8644-3b747b49667f",
+          "character": "Cryo MC",
+          "rarity": 5,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "85a62fca-5c6e-47e9-a7e0-c10f34029651",
+          "weapon": "Favonius Sword",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
         }
       ]
     },
@@ -56123,6 +56952,70 @@
       ]
     },
     {
+      "id": "45fa92b5-a3ba-4a01-b4bb-21dacf55cba0",
+      "boss_id": "bb16d57b-4cdb-4e80-9384-690204130a73",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 6,
+      "limited_cost": 6,
+      "time_seconds": 118,
+      "is_verified": true,
+      "link": "https://youtu.be/mPoHb6Pt7ZU",
+      "tags": [
+        "60 FPS"
+      ],
+      "team": [
+        {
+          "character_id": "c4e4d1f4-29e5-4728-b707-fcb1b3d276de",
+          "character": "Columbina",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "dfb3fd29-eef3-4cc6-8972-4985a145f08a",
+          "weapon": "Nocturne's Curtain Call",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "14a01611-d1aa-484a-ad76-eaac5efb2a26",
+          "character": "Ineffa",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "27d58264-9a3e-44aa-9be4-5119e664f8d4",
+          "weapon": "Fractured Halo",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "b10585b6-3a4c-4930-9413-8bfd9b43b778",
+          "character": "Fischl",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "ed3c5e50-8330-444b-80e5-052e0319aac2",
+          "weapon": "The Stringless",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "23524771-fb15-498b-9786-dce930b96be4",
+          "character": "Sucrose",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "08ccd911-6c4b-45dc-84e1-fa7e22ebfad0",
+          "weapon": "Wandering Evenstar",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 3
+        }
+      ]
+    },
+    {
       "id": "59b739b0-d9b4-4fce-9e6a-b0422daf4bd7",
       "boss_id": "bb16d57b-4cdb-4e80-9384-690204130a73",
       "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
@@ -57003,6 +57896,71 @@
           "constellation": 0,
           "weapon_id": "527f9014-72a2-4a79-9cc6-6f4e293c4dfa",
           "weapon": "Favonius Codex",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        }
+      ]
+    },
+    {
+      "id": "b013b781-f766-4005-a5e8-166cb10bc9f6",
+      "boss_id": "bb16d57b-4cdb-4e80-9384-690204130a73",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 6.5,
+      "limited_cost": 5,
+      "time_seconds": 84,
+      "is_verified": true,
+      "link": "https://youtu.be/yFH2C1gixU0",
+      "tags": [
+        "60 FPS",
+        "Overlevel"
+      ],
+      "team": [
+        {
+          "character_id": "08cb8ac2-ce27-4e10-b553-17f66d222507",
+          "character": "Mualani",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 3,
+          "weapon_id": "d78d7b12-0576-4133-bc6a-25a69341064d",
+          "weapon": "Surf's Up",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "a9353798-cceb-426c-99d2-46c726834c68",
+          "character": "Mona",
+          "rarity": 5,
+          "limited": false,
+          "constellation": 2,
+          "weapon_id": "527f9014-72a2-4a79-9cc6-6f4e293c4dfa",
+          "weapon": "Favonius Codex",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "23524771-fb15-498b-9786-dce930b96be4",
+          "character": "Sucrose",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "1d8af70b-ae49-419b-9247-f65506210b3f",
+          "weapon": "Sacrificial Fragments",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "34f3978c-d8b3-4c59-a7ab-2928d3cc319f",
+          "character": "Pyro MC",
+          "rarity": 5,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "85a62fca-5c6e-47e9-a7e0-c10f34029651",
+          "weapon": "Favonius Sword",
           "weapon_rarity": 4,
           "weapon_limited": false,
           "refinement": 5
@@ -57895,6 +58853,68 @@
           "weapon_rarity": 5,
           "weapon_limited": false,
           "refinement": 2
+        }
+      ]
+    },
+    {
+      "id": "f398b6e0-2608-492e-b905-4ac093d757e1",
+      "boss_id": "bb16d57b-4cdb-4e80-9384-690204130a73",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 6.5,
+      "limited_cost": 6,
+      "time_seconds": 118,
+      "is_verified": true,
+      "link": "https://x.com/sasaykudasa1/status/2136845918078960001?s=20",
+      "tags": [],
+      "team": [
+        {
+          "character_id": "e7b0a2a0-0bfa-4025-9cda-481cd7985ae8",
+          "character": "Arlecchino",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 1,
+          "weapon_id": "8b958709-8c7b-47c5-8d1e-415941994a95",
+          "weapon": "Crimson Moon's Semblance",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "da5bebb7-c4e7-4e9d-b1e6-93607fd93545",
+          "character": "Kazuha",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "0370aa85-36cc-4b9d-b203-7f6b1343e8a6",
+          "weapon": "Xiphos' Moonlight",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 3
+        },
+        {
+          "character_id": "2228ca78-7cd9-4f92-807d-14fb05b26a45",
+          "character": "Xilonen",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "a1fb32a5-cc71-4827-8bbb-ca181a517436",
+          "weapon": "Peak Patrol Song",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "6e9a72ec-93be-4369-bb87-e9df1dfafb79",
+          "character": "Bennett",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "9c288aa9-8b42-4adc-8cf6-dd10236d81f5",
+          "weapon": "Aquila Favonia",
+          "weapon_rarity": 5,
+          "weapon_limited": false,
+          "refinement": 1
         }
       ]
     },
@@ -61945,6 +62965,68 @@
       ]
     },
     {
+      "id": "cf63474c-b32b-46a9-af35-cc538fbd0da3",
+      "boss_id": "bb16d57b-4cdb-4e80-9384-690204130a73",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 8,
+      "limited_cost": 8,
+      "time_seconds": 118,
+      "is_verified": true,
+      "link": "https://www.youtube.com/watch?v=AJs9nXvr-KA",
+      "tags": [],
+      "team": [
+        {
+          "character_id": "a0b70887-449b-444b-bfe8-de4f5aa6a697",
+          "character": "Varka",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "b79bcca8-b3ec-43c2-b68e-88b75adbd410",
+          "weapon": "A Thousand Blazing Suns",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "ee7de24b-01aa-4386-99a9-efb64c4dd74b",
+          "character": "Nicole",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "94a57fd1-24eb-49b5-bc81-a04c400bf8b0",
+          "weapon": "Starcaller's Watch",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "c4344b2a-a625-4689-8480-d7036874ac57",
+          "character": "Durin",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 0,
+          "weapon_id": "c96dc072-38fe-46d0-9149-6ee736f6fd25",
+          "weapon": "Mistsplitter Reforged",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "cef6299b-3e8f-4427-895d-a54df4300138",
+          "character": "Prune",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "8f3250dd-1e3c-4045-bf71-665407c5f29e",
+          "weapon": "Thrilling Tales of Dragon Slayers",
+          "weapon_rarity": 3,
+          "weapon_limited": false,
+          "refinement": 5
+        }
+      ]
+    },
+    {
       "id": "d74c2805-8b7a-4509-a35d-d51f4b33bdce",
       "boss_id": "bb16d57b-4cdb-4e80-9384-690204130a73",
       "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
@@ -65803,6 +66885,71 @@
       ]
     },
     {
+      "id": "b2d4fa76-0566-40ff-8e87-0632a18c13fb",
+      "boss_id": "bb16d57b-4cdb-4e80-9384-690204130a73",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 10,
+      "limited_cost": 9,
+      "time_seconds": 120,
+      "is_verified": true,
+      "link": "https://youtu.be/FpU0PVvr2DU",
+      "tags": [
+        "Theatre Buff",
+        "60 FPS"
+      ],
+      "team": [
+        {
+          "character_id": "ba7dbfd4-650f-4c50-a5d9-9c359ad138c0",
+          "character": "Furina",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 6,
+          "weapon_id": "d0c4b205-eeca-4e03-bd26-914617b21c71",
+          "weapon": "Key of Khaj-Nisut",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "c4f57a96-3280-418b-a971-23ce31dae0c9",
+          "character": "Xianyun",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 1,
+          "weapon_id": "527f9014-72a2-4a79-9cc6-6f4e293c4dfa",
+          "weapon": "Favonius Codex",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "dfa6c508-4c04-4301-ab6c-de4822bb74ad",
+          "character": "Xiangling",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "ece19395-2620-454c-b700-a2a75dc5641d",
+          "weapon": "Favonius Lance",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "34f3978c-d8b3-4c59-a7ab-2928d3cc319f",
+          "character": "Pyro MC",
+          "rarity": 5,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "85a62fca-5c6e-47e9-a7e0-c10f34029651",
+          "weapon": "Favonius Sword",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        }
+      ]
+    },
+    {
       "id": "167eb698-d0e8-4c7c-a91a-1b52477720d8",
       "boss_id": "bb16d57b-4cdb-4e80-9384-690204130a73",
       "version_id": "d72c5686-ffc9-453b-9ee6-218985f9d436",
@@ -65861,6 +67008,68 @@
           "constellation": 6,
           "weapon_id": "08ccd911-6c4b-45dc-84e1-fa7e22ebfad0",
           "weapon": "Wandering Evenstar",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        }
+      ]
+    },
+    {
+      "id": "388af168-3686-460e-bb63-8d9a33b5cf40",
+      "boss_id": "bb16d57b-4cdb-4e80-9384-690204130a73",
+      "version_id": "e91c3254-11ba-4078-bb1d-71e0c25d66a8",
+      "difficulty": "Dire",
+      "cost": 10.5,
+      "limited_cost": 7,
+      "time_seconds": 66,
+      "is_verified": true,
+      "link": "https://www.youtube.com/watch?v=dBvdUQhUCbE",
+      "tags": [],
+      "team": [
+        {
+          "character_id": "08cb8ac2-ce27-4e10-b553-17f66d222507",
+          "character": "Mualani",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "4783bc2f-3937-4fe7-9388-a8d7b888a527",
+          "weapon": "Sacrificial Jade",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "b674edb8-b799-4700-bdf1-3a7d3c1542f1",
+          "character": "Mavuika",
+          "rarity": 5,
+          "limited": true,
+          "constellation": 2,
+          "weapon_id": "b79bcca8-b3ec-43c2-b68e-88b75adbd410",
+          "weapon": "A Thousand Blazing Suns",
+          "weapon_rarity": 5,
+          "weapon_limited": true,
+          "refinement": 1
+        },
+        {
+          "character_id": "23524771-fb15-498b-9786-dce930b96be4",
+          "character": "Sucrose",
+          "rarity": 4,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "1d8af70b-ae49-419b-9247-f65506210b3f",
+          "weapon": "Sacrificial Fragments",
+          "weapon_rarity": 4,
+          "weapon_limited": false,
+          "refinement": 5
+        },
+        {
+          "character_id": "a9353798-cceb-426c-99d2-46c726834c68",
+          "character": "Mona",
+          "rarity": 5,
+          "limited": false,
+          "constellation": 6,
+          "weapon_id": "527f9014-72a2-4a79-9cc6-6f4e293c4dfa",
+          "weapon": "Favonius Codex",
           "weapon_rarity": 4,
           "weapon_limited": false,
           "refinement": 5
@@ -76578,105 +77787,6 @@
           "refinement": 5
         }
       ]
-    }
-  ],
-  "tags": [],
-  "team": [
-    {
-      "character_id": "264264a7-882e-4cc8-bba2-136143f696bd",
-      "character": "Nefer",
-      "rarity": 5,
-      "limited": true,
-      "constellation": 4,
-      "weapon_id": "7a85fbe8-e345-4110-b551-5b8d90e906ca",
-      "weapon": "Reliquary of Truth",
-      "weapon_rarity": 5,
-      "weapon_limited": true,
-      "refinement": 1
-    },
-    {
-      "character_id": "27f3803a-1695-487a-859a-b174f636a9da",
-      "character": "Lauma",
-      "rarity": 5,
-      "limited": true,
-      "constellation": 2,
-      "weapon_id": "1f3911ce-8780-4fc2-ac75-8650159ec64c",
-      "weapon": "Etherlight Spindlelute",
-      "weapon_rarity": 4,
-      "weapon_limited": false,
-      "refinement": 5
-    },
-    {
-      "character_id": "c4e4d1f4-29e5-4728-b707-fcb1b3d276de",
-      "character": "Columbina",
-      "rarity": 5,
-      "limited": true,
-      "constellation": 0,
-      "weapon_id": "527f9014-72a2-4a79-9cc6-6f4e293c4dfa",
-      "weapon": "Favonius Codex",
-      "weapon_rarity": 4,
-      "weapon_limited": false,
-      "refinement": 5
-    },
-    {
-      "character_id": "6e9a72ec-93be-4369-bb87-e9df1dfafb79",
-      "character": "Bennett",
-      "rarity": 4,
-      "limited": false,
-      "constellation": 6,
-      "weapon_id": "b1b83270-695a-43a7-8ccf-fc7b480c84ab",
-      "weapon": "Sapwood Blade",
-      "weapon_rarity": 4,
-      "weapon_limited": false,
-      "refinement": 5
-    },
-    {
-      "character_id": "264264a7-882e-4cc8-bba2-136143f696bd",
-      "character": "Nefer",
-      "rarity": 5,
-      "limited": true,
-      "constellation": 4,
-      "weapon_id": "7a85fbe8-e345-4110-b551-5b8d90e906ca",
-      "weapon": "Reliquary of Truth",
-      "weapon_rarity": 5,
-      "weapon_limited": true,
-      "refinement": 1
-    },
-    {
-      "character_id": "27f3803a-1695-487a-859a-b174f636a9da",
-      "character": "Lauma",
-      "rarity": 5,
-      "limited": true,
-      "constellation": 2,
-      "weapon_id": "1f3911ce-8780-4fc2-ac75-8650159ec64c",
-      "weapon": "Etherlight Spindlelute",
-      "weapon_rarity": 4,
-      "weapon_limited": false,
-      "refinement": 5
-    },
-    {
-      "character_id": "c4e4d1f4-29e5-4728-b707-fcb1b3d276de",
-      "character": "Columbina",
-      "rarity": 5,
-      "limited": true,
-      "constellation": 0,
-      "weapon_id": "527f9014-72a2-4a79-9cc6-6f4e293c4dfa",
-      "weapon": "Favonius Codex",
-      "weapon_rarity": 4,
-      "weapon_limited": false,
-      "refinement": 5
-    },
-    {
-      "character_id": "6e9a72ec-93be-4369-bb87-e9df1dfafb79",
-      "character": "Bennett",
-      "rarity": 4,
-      "limited": false,
-      "constellation": 6,
-      "weapon_id": "b1b83270-695a-43a7-8ccf-fc7b480c84ab",
-      "weapon": "Sapwood Blade",
-      "weapon_rarity": 4,
-      "weapon_limited": false,
-      "refinement": 5
     }
   ]
 }
