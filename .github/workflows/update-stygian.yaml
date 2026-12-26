@@ -2,7 +2,7 @@ name: Update Stygian Clears
 
 on:
   schedule:
-    - cron: "0 4 * * *" # Tous les jours à 04:00 UTC
+    - cron: "0 4 * * 1" # Toutes les semaines à 04:00 UTC
   workflow_dispatch: {}
 
 permissions:
