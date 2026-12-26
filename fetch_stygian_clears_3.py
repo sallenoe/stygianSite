@@ -1,19 +1,21 @@
+from __future__ import annotations
 
-import math
-import time
 import json
-import requests
+import math
+import os
+import time
 from pathlib import Path
-
-OUTPUT_DIR = Path("data")
+import requests
 
 BASE_URL = "https://ftztnpjbbkmrycoqqqgk.supabase.co/rest/v1"
 
-ANON_KEY = (
+DEFAULT_ANON_KEY = (
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
     "eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0enRucGpiYmttcnljb3FxcWdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2Mzg0NzYsImV4cCI6MjA4OTIxNDQ3Nn0."
     "smFrpcwiRdSKouFexrRrbOF834FLR2VqdnyxwVW8noE"
 )
+
+ANON_KEY = os.environ.get("STYGIAN_ANON_KEY", DEFAULT_ANON_KEY)
 
 HEADERS = {
     "apikey": ANON_KEY,
@@ -43,8 +45,16 @@ BOSS_IDS = [
     "bb16d57b-4cdb-4e80-9384-690204130a73",
 ]
 
+DATA_DIR = Path("data")
+CUSTOM_CLEARS_PATH = DATA_DIR / "custom_clears.json"
 
-def fetch_all_clear_ids(boss_id: str, difficulty: str = "Dire", page_size: int = 50, delay: float = 0.25) -> list[str]:
+
+def fetch_all_clear_ids(
+    boss_id: str,
+    difficulty: str = "Dire",
+    page_size: int = 50,
+    delay: float = 0.25,
+) -> list[str]:
     rpc_url = f"{BASE_URL}/rpc/get_paginated_boss_clear_ids"
     all_ids: list[str] = []
     seen: set[str] = set()
@@ -112,7 +122,11 @@ def fetch_all_clear_ids(boss_id: str, difficulty: str = "Dire", page_size: int =
     return all_ids
 
 
-def fetch_clears_by_ids(clear_ids: list[str], batch_size: int = 50, delay: float = 0.25) -> list[dict]:
+def fetch_clears_by_ids(
+    clear_ids: list[str],
+    batch_size: int = 50,
+    delay: float = 0.25,
+) -> list[dict]:
     clears_url = f"{BASE_URL}/clears"
     results: list[dict] = []
 
@@ -175,24 +189,107 @@ def simplify_clear(raw: dict) -> dict:
     }
 
 
-def main():
+def load_json_dict(path: Path) -> dict[str, list[dict]]:
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"Attention : impossible de lire {path} ({exc})")
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    normalized: dict[str, list[dict]] = {}
+    for boss_id, clears in data.items():
+        if isinstance(clears, list):
+            normalized[str(boss_id)] = clears
+    return normalized
+
+
+def merge_clears_by_boss(
+    remote_by_boss: dict[str, list[dict]],
+    custom_by_boss: dict[str, list[dict]],
+    fallback_by_boss: dict[str, list[dict]] | None = None,
+) -> dict[str, list[dict]]:
+    fallback_by_boss = fallback_by_boss or {}
+    all_boss_ids = list(
+        dict.fromkeys([
+            *remote_by_boss.keys(),
+            *custom_by_boss.keys(),
+            *fallback_by_boss.keys(),
+        ])
+    )
+
+    merged: dict[str, list[dict]] = {}
+    for boss_id in all_boss_ids:
+        custom_list = custom_by_boss.get(boss_id) or []
+        remote_list = remote_by_boss.get(boss_id) or []
+        if not remote_list and fallback_by_boss.get(boss_id):
+            remote_list = fallback_by_boss[boss_id]
+
+        seen_ids: set[str] = set()
+        combined: list[dict] = []
+
+        # Priorité aux clears personnalisés en cas de doublon d'id
+        for item in [*custom_list, *remote_list]:
+            if not isinstance(item, dict):
+                continue
+            cid = item.get("id")
+            if cid:
+                cid_str = str(cid)
+                if cid_str in seen_ids:
+                    continue
+                seen_ids.add(cid_str)
+            combined.append(item)
+
+        merged[boss_id] = combined
+
+    return merged
+
+
+def main() -> None:
     difficulty = "Dire"
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    all_clean_by_boss: dict[str, list[dict]] = {}
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    for boss_id in BOSS_IDS:
-        clear_ids = fetch_all_clear_ids(boss_id=boss_id, difficulty=difficulty, page_size=50)
-        raw_clears = fetch_clears_by_ids(clear_ids=clear_ids, batch_size=50)
-        clean_clears = [simplify_clear(c) for c in raw_clears]
-        all_clean_by_boss[boss_id] = clean_clears
+    all_path = DATA_DIR / f"stygian_all_bosses_{difficulty}_clean.json"
+    previous_by_boss = load_json_dict(all_path)
+    custom_by_boss = load_json_dict(CUSTOM_CLEARS_PATH)
 
-        clean_path = OUTPUT_DIR / f"stygian_{boss_id}_{difficulty}_clean.json"
-        clean_path.write_text(json.dumps(clean_clears, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Boss {boss_id} terminé : {len(clean_clears)} clears enregistrés.")
+    remote_clean_by_boss: dict[str, list[dict]] = {}
+    all_boss_ids = list(dict.fromkeys([*BOSS_IDS, *custom_by_boss.keys()]))
 
-    all_path = OUTPUT_DIR / f"stygian_all_bosses_{difficulty}_clean.json"
-    all_path.write_text(json.dumps(all_clean_by_boss, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("\nExtraction complète terminée pour les 3 boss.")
+    for boss_id in all_boss_ids:
+        try:
+            clear_ids = fetch_all_clear_ids(boss_id=boss_id, difficulty=difficulty, page_size=50)
+            raw_clears = fetch_clears_by_ids(clear_ids=clear_ids, batch_size=50)
+            clean_clears = [simplify_clear(c) for c in raw_clears]
+            remote_clean_by_boss[boss_id] = clean_clears
+            print(f"Boss {boss_id} récupéré : {len(clean_clears)} clears distants.")
+        except Exception as exc:
+            print(f"Erreur fetch pour le boss {boss_id} : {exc}")
+            if boss_id in previous_by_boss:
+                remote_clean_by_boss[boss_id] = previous_by_boss[boss_id]
+                print(f"  -> Repli sur l'ancien cache ({len(previous_by_boss[boss_id])} clears).")
+            else:
+                remote_clean_by_boss[boss_id] = []
+
+    merged_by_boss = merge_clears_by_boss(
+        remote_by_boss=remote_clean_by_boss,
+        custom_by_boss=custom_by_boss,
+        fallback_by_boss=previous_by_boss,
+    )
+
+    all_path.write_text(
+        json.dumps(merged_by_boss, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    total_custom = sum(len(v) for v in custom_by_boss.values())
+    total_merged = sum(len(v) for v in merged_by_boss.values())
+    print(
+        f"\nExtraction + merge terminés : {total_merged} clears au total "
+        f"(dont {total_custom} custom) écrits dans {all_path}."
+    )
 
 
 if __name__ == "__main__":
